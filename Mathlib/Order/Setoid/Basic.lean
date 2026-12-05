@@ -263,6 +263,27 @@ lemma coe_quotientBotEquiv : ⇑(quotientBotEquiv (α := α)) = Quotient.lift id
 @[simp]
 lemma coe_symm_quotientBotEquiv : ⇑(quotientBotEquiv (α := α)).symm = Quotient.mk ⊥ := rfl
 
+/-- The equivalence relation identifying all points of `s` with each other, and nothing else.
+Its quotient is `α` with `s` collapsed to a single point. -/
+def collapse (s : Set α) : Setoid α where
+  r a b := a = b ∨ a ∈ s ∧ b ∈ s
+  iseqv :=
+    ⟨fun _ ↦ .inl rfl, fun | .inl h => .inl h.symm | .inr h => .inr h.symm,
+      fun | .inl rfl, h => h | h, .inl rfl => h | .inr h₁, .inr h₂ => .inr ⟨h₁.1, h₂.2⟩⟩
+
+@[simp]
+theorem collapse_iff {s : Set α} {a b : α} : collapse s a b ↔ a = b ∨ a ∈ s ∧ b ∈ s :=
+  Iff.rfl
+
+/-- A set that contains `s` or is disjoint from `s` is saturated for `Setoid.collapse s`. -/
+theorem preimage_image_mk_collapse {s t : Set α} (h : s ⊆ t ∨ Disjoint t s) :
+    Quotient.mk (collapse s) ⁻¹' (Quotient.mk _ '' t) = t := by
+  refine Set.Subset.antisymm ?_ (Set.subset_preimage_image _ _)
+  rintro a ⟨b, hb, hba⟩
+  obtain rfl | ⟨hbs, has⟩ := Quotient.exact hba
+  · exact hb
+  · exact h.elim (· has) fun h ↦ (h.notMem_of_mem_left hb hbs).elim
+
 section EqvGen
 
 open Relation

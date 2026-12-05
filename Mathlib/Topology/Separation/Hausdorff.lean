@@ -593,6 +593,36 @@ theorem SeparatedNhds.of_singleton_finset [T2Space X] {x : X} {s : Finset X} (h 
 
 end SeparatedFinset
 
+/-- Collapsing a compact subset of a Hausdorff space to a point gives a Hausdorff space. -/
+theorem IsCompact.t2Space_quotient_collapse [T2Space X] {s : Set X} (hs : IsCompact s) :
+    T2Space (Quotient (Setoid.collapse s)) := by
+  -- A point `a ∉ s` can be separated from the class of any `b ≠ a`.
+  have key (a b : X) (ha : a ∉ s) (hab : a ≠ b) : ∃ u v : Set (Quotient (Setoid.collapse s)),
+      IsOpen u ∧ IsOpen v ∧ Quotient.mk _ a ∈ u ∧ Quotient.mk _ b ∈ v ∧ Disjoint u v := by
+    obtain ⟨U, V, hU, hV, haU, hbV, hUV⟩ :=
+      SeparatedNhds.of_isCompact_isCompact (isCompact_singleton (x := a)) (hs.insert b)
+        (by simp [hab, ha])
+    have hsV : s ⊆ V := (subset_insert _ _).trans hbV
+    have hU' := Setoid.preimage_image_mk_collapse (.inr (hUV.mono_right hsV))
+    have hV' := Setoid.preimage_image_mk_collapse (.inl hsV)
+    refine ⟨Quotient.mk _ '' U, Quotient.mk _ '' V, ?_, ?_, mem_image_of_mem _ (haU rfl),
+      mem_image_of_mem _ (hbV (mem_insert _ _)), ?_⟩
+    · refine isQuotientMap_quotient_mk'.isOpen_preimage.1 ?_
+      change IsOpen (Quotient.mk _ ⁻¹' _)
+      rwa [hU']
+    · refine isQuotientMap_quotient_mk'.isOpen_preimage.1 ?_
+      change IsOpen (Quotient.mk _ ⁻¹' _)
+      rwa [hV']
+    · rwa [← disjoint_preimage_iff Quotient.mk_surjective, hU', hV']
+  refine ⟨?_⟩
+  rintro ⟨a⟩ ⟨b⟩ hab
+  have hab' : ¬Setoid.collapse s a b := fun h ↦ hab (Quotient.sound h)
+  simp only [Setoid.collapse_iff, not_or, not_and] at hab'
+  by_cases ha : a ∈ s
+  · obtain ⟨u, v, hu, hv, hbu, hav, huv⟩ := key b a (hab'.2 ha) (Ne.symm hab'.1)
+    exact ⟨v, u, hv, hu, hav, hbu, huv.symm⟩
+  · exact key a b ha hab'.1
+
 /-- In a `T2Space`, every compact set is closed. -/
 @[aesop 50% apply, grind ←, closedness .]
 theorem IsCompact.isClosed [T2Space X] {s : Set X} (hs : IsCompact s) : IsClosed s :=

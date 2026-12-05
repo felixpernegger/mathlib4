@@ -9,7 +9,6 @@ public import Mathlib.CategoryTheory.Monad.Limits
 public import Mathlib.Topology.Category.CompHausLike.Basic
 public import Mathlib.Topology.Category.TopCat.Limits.Basic
 public import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.UrysohnsLemma
 
 /-!
 # The category of Compact Hausdorff Spaces
@@ -182,35 +181,28 @@ def limitConeIsLimit {J : Type v} [SmallCategory J] (F : J ⥤ CompHaus.{max v u
         rfl)) }
 
 theorem epi_iff_surjective {X Y : CompHaus.{u}} (f : X ⟶ Y) : Epi f ↔ Function.Surjective f := by
-  constructor
-  · dsimp [Function.Surjective]
-    contrapose!
-    rintro ⟨y, hy⟩ hf
-    let C := Set.range f
-    have hC : IsClosed C := (isCompact_range f.hom.hom.continuous).isClosed
-    let D := ({y} : Set Y)
-    have hD : IsClosed D := isClosed_singleton
-    have hCD : Disjoint C D := by
-      rw [Set.disjoint_singleton_right]
-      rintro ⟨y', hy'⟩
-      exact hy y' hy'
-    obtain ⟨φ, hφ0, hφ1, hφ01⟩ := exists_continuous_zero_one_of_isClosed hC hD hCD
-    have : CompactSpace (ULift.{u} <| Set.Icc (0 : ℝ) 1) := Homeomorph.ulift.symm.compactSpace
-    have : T2Space (ULift.{u} <| Set.Icc (0 : ℝ) 1) := Homeomorph.ulift.symm.t2Space
-    let Z := of (ULift.{u} <| Set.Icc (0 : ℝ) 1)
-    let g : Y ⟶ Z := ofHom _
-      ⟨fun y' => ⟨⟨φ y', hφ01 y'⟩⟩,
-        continuous_uliftUp.comp (φ.continuous.subtype_mk fun y' => hφ01 y')⟩
-    let h : Y ⟶ Z := ofHom _
-      ⟨fun _ => ⟨⟨0, Set.left_mem_Icc.mpr zero_le_one⟩⟩, continuous_const⟩
-    have H : h = g := by
-      rw [← cancel_epi f]
-      ext x : 4
-      simp [g, h, Z, hφ0 (Set.mem_range_self x)]
-    apply_fun fun e => (e y).down.val at H
-    dsimp [g, h, Z] at H
-    simp only [hφ1 (Set.mem_singleton y), Pi.one_apply] at H
-    exact zero_ne_one H
+  refine ⟨fun hf y ↦ ?_, ?_⟩
+  · by_contra hy
+    rcases isEmpty_or_nonempty X with hX | ⟨⟨x₀⟩⟩
+    · -- If `X` is empty, the two inclusions `Y → Y ⊕ Y` agree after composing with `f`.
+      let g : Y ⟶ of (Y ⊕ Y) := ofHom _ ⟨Sum.inl, continuous_inl⟩
+      let h : Y ⟶ of (Y ⊕ Y) := ofHom _ ⟨Sum.inr, continuous_inr⟩
+      have H : g = h := by
+        rw [← cancel_epi f]
+        ext x
+        exact hX.elim x
+      simpa [g, h] using congr($H y)
+    · -- Otherwise, collapse `range f` to a point. The quotient map and a constant map agree
+      -- after composing with `f`, but not at `y`.
+      let s := Setoid.collapse (Set.range f)
+      have := (isCompact_range f.hom.hom.continuous).t2Space_quotient_collapse
+      let g : Y ⟶ of (Quotient s) := ofHom _ ⟨Quotient.mk s, continuous_quotient_mk'⟩
+      let h : Y ⟶ of (Quotient s) := ofHom _ ⟨fun _ ↦ Quotient.mk s (f x₀), continuous_const⟩
+      have H : g = h := by
+        rw [← cancel_epi f]
+        ext x
+        exact Quotient.sound (.inr ⟨⟨x, rfl⟩, ⟨x₀, rfl⟩⟩)
+      exact (Quotient.exact congr($H y)).elim (fun h ↦ hy ⟨x₀, h.symm⟩) fun h ↦ hy h.1
   · rw [← CategoryTheory.ofHom_epi_iff_surjective]
     apply (forget CompHaus).epi_of_epi_map
 
