@@ -8,10 +8,14 @@ module
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.RingTheory.Finiteness.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Noetherian rings and modules
 
 The following are equivalent for a module M over a ring R:
+
 1. Every increasing chain of submodules M₁ ⊆ M₂ ⊆ M₃ ⊆ ⋯ eventually stabilises.
 2. Every submodule is finitely generated.
 
@@ -35,13 +39,13 @@ Let `R` be a ring and let `M` and `P` be `R`-modules. Let `N` be an `R`-submodul
 * `isNoetherian_iff` is the theorem that an R-module M is Noetherian iff `>` is well-founded on
   `Submodule R M`.
 
-Note that the Hilbert basis theorem, that if a commutative ring R is Noetherian then so is R[X],
+Note that the Hilbert basis theorem, that if a commutative ring R is Noetherian then so is R\[X\],
 is proved in `RingTheory.Polynomial`.
 
 ## References
 
-* [M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_][atiyah-macdonald]
-* [P. Samuel, _Algebraic Theory of Numbers_][samuel1967]
+* ‍\[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_\]\[atiyah-macdonald\]
+* ‍\[P. Samuel, _Algebraic Theory of Numbers_\]\[samuel1967\]
 
 ## Tags
 

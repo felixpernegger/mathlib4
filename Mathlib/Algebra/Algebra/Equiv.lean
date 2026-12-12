@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Algebra.Hom
 public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Algebra.Ring.Action.Group
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Isomorphisms of `R`-algebras
 
@@ -225,7 +228,8 @@ lemma toEquiv_ofCommutes (e' : A₁ ≃+* A₂) (h_comm) :
 lemma toRingEquiv_ofCommutes (e' : A₁ ≃+* A₂) (h_comm) :
     (ofCommutes e' h_comm : A₁ ≃ₐ[R] A₂).toRingEquiv = e' := rfl
 
-/-- Interpret an algebra equivalence as an algebra homomorphism.
+/--
+Interpret an algebra equivalence as an algebra homomorphism.
 
 This definition is included for symmetry with the other `to*Hom` projections.
 The `simp` normal form is to use the coercion of the `AlgHomClass.coeTC` instance.
@@ -409,15 +413,15 @@ end symm
 
 section simps
 
-/-- See Note [custom simps projection] -/
+/-- See Note \[custom simps projection\] -/
 def Simps.apply (e : A₁ ≃ₐ[R] A₂) : A₁ → A₂ :=
   e
 
-/-- See Note [custom simps projection] -/
+/-- See Note \[custom simps projection\] -/
 def Simps.toEquiv (e : A₁ ≃ₐ[R] A₂) : A₁ ≃ A₂ :=
   e
 
-/-- See Note [custom simps projection] -/
+/-- See Note \[custom simps projection\] -/
 def Simps.symm_apply (e : A₁ ≃ₐ[R] A₂) : A₂ → A₁ :=
   e.symm
 

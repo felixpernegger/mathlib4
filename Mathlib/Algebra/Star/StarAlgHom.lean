@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.Star.StarRingHom
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Morphisms of star algebras
 
@@ -32,8 +35,8 @@ of unital C⋆-algebras (with `StarAlgHom`s) and of C⋆-algebras (with `NonUnit
 
 ## Main definitions
 
-  * `NonUnitalStarAlgHom`
-  * `StarAlgHom`
+* `NonUnitalStarAlgHom`
+* `StarAlgHom`
 
 ## Tags
 
@@ -44,7 +47,7 @@ non-unital, algebra, morphism, star
 
 open EquivLike
 
-/-! ### Non-unital star algebra homomorphisms -/
+/-! # Non-unital star algebra homomorphisms -/
 
 /-- A _non-unital ⋆-algebra homomorphism_ is a non-unital algebra homomorphism between
 non-unital `R`-algebras `A` and `B` equipped with a `star` operation, and this homomorphism is
@@ -270,7 +273,7 @@ end RestrictScalars
 
 end NonUnitalStarAlgHom
 
-/-! ### Unital star algebra homomorphisms -/
+/-! # Unital star algebra homomorphisms -/
 
 section Unital
 
@@ -455,9 +458,11 @@ end StarAlgHom
 
 end Unital
 
-/-! ### Operations on the product type
+/-!
+# Operations on the product type
 
-Note that this is copied from [`Algebra.Hom.NonUnitalAlg`](../Hom/NonUnitalAlg). -/
+Note that this is copied from [`Algebra.Hom.NonUnitalAlg`](../Hom/NonUnitalAlg).
+-/
 
 namespace NonUnitalStarAlgHom
 
@@ -612,7 +617,7 @@ def prodEquiv : (A →⋆ₐ[R] B) × (A →⋆ₐ[R] C) ≃ (A →⋆ₐ[R] B �
 
 end StarAlgHom
 
-/-! ### Star algebra equivalences -/
+/-! # Star algebra equivalences -/
 
 /-- A _⋆-algebra_ equivalence is an equivalence preserving addition, multiplication, scalar
 multiplication and the star operation, which allows for considering both unital and non-unital
@@ -714,7 +719,7 @@ nonrec def symm (e : A ≃⋆ₐ[R] B) : B ≃⋆ₐ[R] A :=
       simpa only [apply_inv_apply, inv_apply_apply] using!
         congr(inv e $((map_smul e r (inv e b)).symm)) }
 
-/-- See Note [custom simps projection] -/
+/-- See Note \[custom simps projection\] -/
 def Simps.symm_apply (e : A ≃⋆ₐ[R] B) : B → A :=
   e.symm
 

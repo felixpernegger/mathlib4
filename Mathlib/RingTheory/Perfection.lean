@@ -13,6 +13,9 @@ public import Mathlib.RingTheory.Valuation.Integers
 import Mathlib.Algebra.CharP.Pi
 import Mathlib.Algebra.CharP.Subring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ring Perfection and Tilt
 
@@ -810,9 +813,11 @@ theorem isDomain : IsDomain (PreTilt O p) := by
 
 end PreTilt
 
-/-- The tilt of a field, as defined in Perfectoid Spaces by Peter Scholze, as in
-[scholze2011perfectoid]. Given a field `K` with valuation `K → ℝ≥0` and ring of integers `O`,
-this is implemented as the fraction field of the perfection of `O/(p)`. -/
+/--
+The tilt of a field, as defined in Perfectoid Spaces by Peter Scholze, as in
+‍\[scholze2011perfectoid\]. Given a field `K` with valuation `K → ℝ≥0` and ring of integers `O`,
+this is implemented as the fraction field of the perfection of `O/(p)`.
+-/
 def Tilt [Fact p.Prime] [hvp : Fact (v p ≠ 1)] :=
   have _ := Fact.mk <| mt hv.one_of_isUnit <| (map_natCast (algebraMap O K) p).symm ▸ hvp.out
   FractionRing (PreTilt O p)

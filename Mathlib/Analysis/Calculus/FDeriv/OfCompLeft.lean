@@ -10,6 +10,9 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Defs
 
 import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Inverse function theorem, the "easy half"
 
@@ -64,7 +67,7 @@ private theorem HasFDerivAtFilter.of_comp_aux (hf_emb : Topology.IsEmbedding f')
     simp +contextual
 
 /-!
-### Left inverse
+# Left inverse
 
 In this section, we prove that `g` has derivative `f'⁻¹ ∘ h'`
 whenever `h = f ∘ g` has derivative `h'` and `f'⁻¹` is a left inverse to `f'`.
@@ -107,7 +110,7 @@ theorem HasStrictFDerivAt.of_comp_of_leftInverse
     (hcomp.prodMap_nhds hcomp) hf'symm
 
 /-!
-### Embedding
+# Embedding
 
 In this section we show that `g` has derivative `g'`
 provided that `h = f ∘ g` has derivative `f' ∘ g'`, where `f'` is a topological embedding.
@@ -149,32 +152,34 @@ theorem HasStrictFDerivAt.of_comp_of_isEmbedding
 
 end OfComp
 
-/-!
-### Local left inverse (equivalence)
--/
+/-! # Local left inverse (equivalence) -/
 
 section LeftInverse
 
 variable {g : E → F} {f : F → E} {f' : F ≃L[𝕜] E} {a : E} {s : Set E} {t : Set F}
 
-/-- If `f (g x) = x` for `x` in some neighborhood of `a`, `g` is continuous at `a`,
+/--
+If `f (g x) = x` for `x` in some neighborhood of `a`, `g` is continuous at `a`,
 and `f` has an invertible derivative `f'` at `g a`, then `g` has the derivative `f'⁻¹` at `a`.
 
 This is one of the easy parts of the inverse function theorem: it assumes that we already have
-an inverse function. -/
+an inverse function.
+-/
 theorem HasFDerivAt.of_local_left_inverse
     (hg : ContinuousAt g a) (hf : HasFDerivAt f (f' : F →L[𝕜] E) (g a))
     (hfg : ∀ᶠ y in 𝓝 a, f (g y) = y) : HasFDerivAt g (f'.symm : E →L[𝕜] F) a :=
   hf.of_comp_of_leftInverse (f'symm := (f'.symm : E →L[𝕜] F)) hg (hasFDerivAt_id _) hfg
     f'.symm_apply_apply
 
-/-- If `f (g x) = x` for `x` in a neighborhood of `a` within `s`,
+/--
+If `f (g x) = x` for `x` in a neighborhood of `a` within `s`,
 `g` maps a neighborhood of `a` within `s` to a neighborhood of `g a` within `t`,
 and `f` has an invertible derivative `f'` at `g a` within `t`,
 then `g` has the derivative `f'⁻¹` at `a` within `s`.
 
 This is one of the easy parts of the inverse function theorem: it assumes that we already have an
-inverse function. -/
+inverse function.
+-/
 theorem HasFDerivWithinAt.of_local_left_inverse
     (hg : Tendsto g (𝓝[s] a) (𝓝[t] (g a))) (hf : HasFDerivWithinAt f (f' : F →L[𝕜] E) t (g a))
     (ha : a ∈ s) (hfg : ∀ᶠ x in 𝓝[s] a, f (g x) = x) :

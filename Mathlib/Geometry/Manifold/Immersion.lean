@@ -12,7 +12,11 @@ public import Mathlib.Geometry.Manifold.LocalSourceTargetProperty
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Topology.Algebra.Module.TransferInstance
 
-/-! # Smooth immersions
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
+# Smooth immersions
 
 In this file, we define `C^n` immersions between `C^n` manifolds.
 The correct definition in the infinite-dimensional setting differs from the standard
@@ -104,7 +108,8 @@ This shortens the overall argument, as the definition of submersions has the sam
 
 ## References
 
-* [Juan Margalef-Roig and Enrique Outerelo Dominguez, _Differential topology_][roigdomingues1992]
+* ‍\[Juan Margalef-Roig and Enrique Outerelo Dominguez, _Differential
+  topology_\]\[roigdomingues1992\]
 -/
 
 open scoped Topology ContDiff
@@ -292,7 +297,7 @@ lemma property (h : IsImmersionAtOfComplement F I J n f x) :
 If `f` is an immersion at `x`, it maps its domain chart's target `(h.domChart.extend I).target`
 to its codomain chart's target `(h.domChart.extend J).target`.
 
-Roig and Domingues' [roigdomingues1992] definition of immersions only asks for this inclusion
+Roig and Domingues' \[roigdomingues1992\] definition of immersions only asks for this inclusion
 between the targets of the local charts: using mathlib's formalisation conventions, that condition
 is _slightly_ weaker than `source_subset_preimage_source`: the latter implies that
 `h.codChart.extend J ∘ f` maps `h.domChart.source` to
@@ -666,7 +671,7 @@ lemma property (h : IsImmersionAt I J n f x) :
 If `f` is an immersion at `x`, it maps its domain chart's target to its codomain chart's target:
 `(h.domChart.extend I).target` to `(h.domChart.extend J).target`.
 
-Roig and Domingues' [roigdomingues1992] definition of immersions only asks for this inclusion
+Roig and Domingues' \[roigdomingues1992\] definition of immersions only asks for this inclusion
 between the targets of the local charts: using mathlib's formalisation conventions, that condition
 is _slightly_ weaker than `source_subset_preimage_source`: the latter implies that
 `h.codChart.extend J ∘ f` maps `h.domChart.source` to

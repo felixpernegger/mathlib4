@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.NonUnitalSubsemiring.Basic
 
 import Mathlib.Order.CompleteLattice.Finset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `NonUnitalSubring`s
 
@@ -37,16 +40,14 @@ Notation used here:
 * `NonUnitalSubring.gi` : `closure : Set M → NonUnitalSubring M` and coercion
   `coe : NonUnitalSubring M → Set M`
   form a `GaloisInsertion`.
-
 * `comap f B : NonUnitalSubring A` : the preimage of a non-unital subring `B` along the
   non-unital ring homomorphism `f`
 * `map f A : NonUnitalSubring B` : the image of a non-unital subring `A` along the
   non-unital ring homomorphism `f`.
-
 * `Prod A B : NonUnitalSubring (R × S)` : the product of non-unital subrings
 * `f.range : NonUnitalSubring B` : the range of the non-unital ring homomorphism `f`.
 * `eq_locus f g : NonUnitalSubring R` : given non-unital ring homomorphisms `f g : R →ₙ+* S`,
-     the non-unital subring of `R` where `f x = g x`
+  the non-unital subring of `R` where `f x = g x`
 
 ## Implementation notes
 
@@ -89,7 +90,7 @@ protected theorem sum_mem {R : Type*} [NonUnitalNonAssocRing R] (s : NonUnitalSu
     {ι : Type*} {t : Finset ι} {f : ι → R} (h : ∀ c ∈ t, f c ∈ s) : (∑ i ∈ t, f i) ∈ s :=
   sum_mem h
 
-/-! ## top -/
+/-! # top -/
 
 /-- The non-unital subring `R` of the ring `R`. -/
 instance : Top (NonUnitalSubring R) :=
@@ -131,7 +132,7 @@ variable {R : Type u} {S : Type v} {T : Type*}
   [NonUnitalNonAssocRing R] [NonUnitalNonAssocRing S] [NonUnitalNonAssocRing T]
   (s : NonUnitalSubring R)
 
-/-! ## comap -/
+/-! # comap -/
 
 /-- The preimage of a `NonUnitalSubring` along a ring homomorphism is a `NonUnitalSubring`. -/
 def comap {R : Type u} {S : Type v} [NonUnitalNonAssocRing R] [NonUnitalNonAssocRing S]
@@ -152,7 +153,7 @@ theorem comap_comap (s : NonUnitalSubring T) (g : S →ₙ+* T) (f : R →ₙ+* 
     (s.comap g).comap f = s.comap (g.comp f) :=
   rfl
 
-/-! ## map -/
+/-! # map -/
 
 /-- The image of a `NonUnitalSubring` along a ring homomorphism is a `NonUnitalSubring`. -/
 def map {R : Type u} {S : Type v} [NonUnitalNonAssocRing R] [NonUnitalNonAssocRing S]
@@ -204,10 +205,12 @@ variable {R : Type u} {S : Type v} {T : Type*}
   [NonUnitalNonAssocRing R] [NonUnitalNonAssocRing S] [NonUnitalNonAssocRing T]
   (g : S →ₙ+* T) (f : R →ₙ+* S)
 
-/-! ## range -/
+/-! # range -/
 
-/-- The range of a ring homomorphism, as a `NonUnitalSubring` of the target.
-See Note [range copy pattern]. -/
+/--
+The range of a ring homomorphism, as a `NonUnitalSubring` of the target.
+See Note \[range copy pattern\].
+-/
 def range {R : Type u} {S : Type v} [NonUnitalNonAssocRing R] [NonUnitalNonAssocRing S]
     (f : R →ₙ+* S) : NonUnitalSubring S :=
   ((⊤ : NonUnitalSubring R).map f).copy (Set.range f) Set.image_univ.symm
@@ -245,7 +248,7 @@ section Order
 
 variable {R : Type u} [NonUnitalNonAssocRing R]
 
-/-! ## bot -/
+/-! # bot -/
 
 instance : Bot (NonUnitalSubring R) :=
   ⟨(0 : R →ₙ+* R).range⟩
@@ -259,7 +262,7 @@ theorem coe_bot : ((⊥ : NonUnitalSubring R) : Set R) = {0} :=
 theorem mem_bot {x : R} : x ∈ (⊥ : NonUnitalSubring R) ↔ x = 0 :=
   show x ∈ ((⊥ : NonUnitalSubring R) : Set R) ↔ x = 0 by rw [coe_bot, Set.mem_singleton_iff]
 
-/-! ## inf -/
+/-! # inf -/
 
 /-- The inf of two `NonUnitalSubring`s is their intersection. -/
 instance : Min (NonUnitalSubring R) :=
@@ -327,7 +330,7 @@ theorem eq_top_iff' (A : NonUnitalSubring R) : A = ⊤ ↔ ∀ x : R, x ∈ A :=
 
 end Order
 
-/-! ## Center of a ring -/
+/-! # Center of a ring -/
 
 section Center
 variable {R : Type u} {S : Type v}
@@ -441,7 +444,7 @@ end Centralizer
 
 end Center
 
-/-! ## `NonUnitalSubring` closure of a subset -/
+/-! # `NonUnitalSubring` closure of a subset -/
 
 variable {R : Type u} {S : Type v} [NonUnitalNonAssocRing R] [NonUnitalNonAssocRing S]
 

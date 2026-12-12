@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Module.Torsion.Field
 public import Mathlib.GroupTheory.GroupAction.Basic
 public import Mathlib.LinearAlgebra.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Partially defined linear maps
 
@@ -387,7 +390,7 @@ theorem sup_h_of_disjoint (f g : E →ₛₗ.[σ] F) (h : Disjoint f.domain g.do
   have hx : x = 0 := Subtype.ext (hxy.trans <| congr_arg _ hy)
   simp [*]
 
-/-! ### Algebraic operations -/
+/-! # Algebraic operations -/
 
 section Zero
 
@@ -751,11 +754,13 @@ end LinearMap
 namespace LinearPMap
 
 open Classical in
-/-- Composition of a `LinearPMap` with a `LinearMap`.
+/--
+Composition of a `LinearPMap` with a `LinearMap`.
 
 The composition is well-defined if the range of the `LinearMap` is
 contained in the domain of the `LinearPMap`.
-Otherwise it takes the junk value `0`. -/
+Otherwise it takes the junk value `0`.
+-/
 noncomputable def compLinearMap [Module R F] [Module R G] (f : F →ₗ.[R] G) (g : E →ₗ[R] F) :
     E →ₗ[R] G :=
   if hgf : LinearMap.range g ≤ f.domain then f.toFun.comp (g.codRestrict f.domain
@@ -813,7 +818,7 @@ theorem domRestrict_apply {f : E →ₛₗ.[σ] F} {S : Submodule R E} ⦃x : �
 theorem domRestrict_le {f : E →ₛₗ.[σ] F} {S : Submodule R E} : f.domRestrict S ≤ f :=
   ⟨by simp, fun _ _ hxy => domRestrict_apply hxy⟩
 
-/-! ### Graph -/
+/-! # Graph -/
 
 section Graph
 
@@ -1198,10 +1203,12 @@ theorem apply_inverseLM_apply_cancel (hf : Function.Bijective f) {x' : E} (hx' :
   rw [← image_iff (mem_inverse_domain_of_surjective hf.2 _)] at this
   grind
 
-/-- Calculate the difference of inverses of `LinearPMap`s `f` and `g` assuming both are bijective
+/--
+Calculate the difference of inverses of `LinearPMap`s `f` and `g` assuming both are bijective
 and the domain of `g` is contained in the domain of `f`.
 
-Informally, this is expressed as `f⁻¹ - g⁻¹ = f⁻¹ (f - g) g⁻¹`. -/
+Informally, this is expressed as `f⁻¹ - g⁻¹ = f⁻¹ (f - g) g⁻¹`.
+-/
 theorem inverseLM_sub_inverseLM_eq {g : E →ₗ.[R] F} (hf : Function.Bijective f)
     (hg : Function.Bijective g) (hfg : g.domain ≤ f.domain) :
     f.inverseLM hf.2 - g.inverseLM hg.2 =

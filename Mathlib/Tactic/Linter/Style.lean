@@ -15,6 +15,9 @@ public import Mathlib.Tactic.DeclarationNames
 
 meta import Lean.Parser.Command
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Style linters
 
@@ -72,20 +75,21 @@ def parseSetOption : Syntax → Option Name
 public def isSetOption : Syntax → Bool :=
   fun stx ↦ parseSetOption stx matches some _name
 
-/-- The `setOption` linter: this lints any `set_option` command, term or tactic
+/--
+The `setOption` linter: this lints any `set_option` command, term or tactic
 which sets a `debug`, `pp`, `profiler` or `trace` option.
 This also warns if an option containing `maxHeartbeats` (typically, the `maxHeartbeats` or
 `synthInstance.maxHeartbeats` option) or the `linter.flexible` or
-`backward.inferInstanceAs.wrap.reuseSubInstances ` option is set.
+`backward.inferInstanceAs.wrap.reuseSubInstances  ` option is set.
 
-**Why is this bad?** The `debug`, `pp`, `profiler` and `trace` options are good for debugging,
+*Why is this bad?* The `debug`, `pp`, `profiler` and `trace` options are good for debugging,
 but should not be used in production code.
 
 `maxHeartbeats` options should be scoped as `set_option opt in ...` (and be followed by a comment
 explaining the need for them; another linter enforces this).
 The `linter.flexible` option should be scoped as `set_option opt in ...`.
 
-**How to fix this?** The `maxHeartbeats` and `linter.flexible` option changes can be scoped to
+*How to fix this?* The `maxHeartbeats` and `linter.flexible` option changes can be scoped to
 individual commands, if they are truly necessary.
 New `backward.inferInstanceAs.wrap.reuseSubInstances` instances are technical debt,
 and should not be introduced.
@@ -122,7 +126,7 @@ initialize addLinter setOptionLinter
 end Style.setOption
 
 /-!
-### The "missing end" linter
+# The "missing end" linter
 
 The "missing end" linter emits a warning on non-closed `section`s and `namespace`s.
 It allows the "outermost" `noncomputable section` to be left open (whether or not it is named).
@@ -169,7 +173,7 @@ initialize addModuleLinter missingEndLinter
 end Style.missingEnd
 
 /-!
-### The "longFile" linter
+# The "longFile" linter
 
 The "longFile" linter emits a warning on files which are longer than a certain number of lines
 (1500 by default).
@@ -254,7 +258,7 @@ initialize addLinter longFileLinter
 
 end Style.longFile
 
-/-! ### The "longLine linter" -/
+/-! # The "longLine linter" -/
 
 /-- The "longLine" linter emits a warning on lines longer than
 `linter.style.longLine.maxLineLength` (which defaults to 100) characters.
@@ -319,12 +323,13 @@ initialize addLinter longLineLinter
 
 end Style.longLine
 
-/-- The `nameCheck` linter emits a warning on declarations whose name is non-standard style.
+/--
+The `nameCheck` linter emits a warning on declarations whose name is non-standard style.
 (Currently, this only includes declarations whose name includes a double underscore.)
 
-**Why is this bad?** Double underscores in theorem names can be considered non-standard style and
+*Why is this bad?* Double underscores in theorem names can be considered non-standard style and
 probably have been introduced by accident.
-**How to fix this?** Use single underscores to separate parts of a name, following standard naming
+*How to fix this?* Use single underscores to separate parts of a name, following standard naming
 conventions.
 -/
 public register_option linter.style.nameCheck : Bool := {
@@ -356,7 +361,8 @@ def doubleUnderscore : Linter where run := withSetOptionIn fun stx => do
 
 initialize addLinter doubleUnderscore
 
-/-- Check `name` is a `Name` containing an underscore that should be linted against
+/--
+Check `name` is a `Name` containing an underscore that should be linted against
 by the `defsWithUnderscore` linter. Namely, we do not lint
 
 * names ending in an underscore, or in a namespace ending with an underscore,
@@ -407,7 +413,7 @@ such names violate the naming convention. -/
 
 end Style.nameCheck
 
-/-! ### The "openClassical" linter -/
+/-! # The "openClassical" linter -/
 
 /-- The "openClassical" linter emits a warning on `open Classical` statements which are not
 scoped to a single declaration. A non-scoped `open Classical` can hide that some theorem statements
@@ -458,7 +464,7 @@ initialize addLinter openClassicalLinter
 
 end Style.openClassical
 
-/-! ### The "show" linter -/
+/-! # The "show" linter -/
 
 /--
 The "show" linter emits a warning if the `show` tactic changed the goal. `show` should only be used

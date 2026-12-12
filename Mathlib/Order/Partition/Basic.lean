@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.SupIndep
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Partitions
 
@@ -84,7 +87,7 @@ instance {s : α} : SetLike (Partition s) α where
   coe := Partition.parts
   coe_injective p p' h := by cases p; cases p'; simpa using h
 
-/-- See Note [custom simps projection]. -/
+/-- See Note \[custom simps projection\]. -/
 def Simps.coe {s : α} (P : Partition s) : Set α := P
 
 initialize_simps_projections Partition (parts → coe, as_prefix coe)
@@ -318,7 +321,7 @@ noncomputable def rep (P : Partition u) (ht : t ∈ P) : α := (P.nonempty_of_me
 
 end Set
 
-/-! ### Induced relation -/
+/-! # Induced relation -/
 
 section Rel
 
@@ -424,7 +427,8 @@ lemma rel_iff_partOf_eq_partOf (P : Partition u) :
 
 end partOf
 
-/-! ### Representative functions
+/-!
+# Representative functions
 
 See the module docstring for motivation (graph simplification, minors, and why we use an explicit
 `IsRepFun` hypothesis rather than a global choice of representatives).

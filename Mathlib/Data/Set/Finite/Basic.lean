@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Tactic.Nontriviality
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite sets
 
@@ -97,7 +100,7 @@ theorem Finite.exists_finset_coe {s : Set α} (h : s.Finite) : ∃ s' : Finset �
 /-- Finite sets can be lifted to finsets. -/
 instance : CanLift (Set α) (Finset α) (↑) Set.Finite where prf _ hs := hs.exists_finset_coe
 
-/-! ### Basic properties of `Set.Finite.toFinset` -/
+/-! # Basic properties of `Set.Finite.toFinset` -/
 
 namespace Finite
 
@@ -229,7 +232,8 @@ protected theorem toFinset_nontrivial (h : s.Finite) : h.toFinset.Nontrivial ↔
 
 end Finite
 
-/-! ### Fintype instances
+/-!
+# Fintype instances
 
 Every instance here should have a corresponding `Set.Finite` constructor in the next section.
 -/
@@ -308,14 +312,16 @@ def fintypeInsertOfNotMem {a : α} (s : Set α) [Fintype s] (h : a ∉ s) :
 def fintypeInsertOfMem {a : α} (s : Set α) [Fintype s] (h : a ∈ s) : Fintype (insert a s : Set α) :=
   Fintype.ofFinset s.toFinset <| by simp [h]
 
-/-- The `Set.fintypeInsert` instance requires decidable equality, but when `a ∈ s`
+/--
+The `Set.fintypeInsert` instance requires decidable equality, but when `a ∈ s`
 is decidable for this particular `a` we can still get a `Fintype` instance by using
 `Set.fintypeInsertOfNotMem` or `Set.fintypeInsertOfMem`.
 
 This instance pre-dates `Set.fintypeInsert`, and it is less efficient.
 When `Set.decidableMemOfFintype` is made a local instance, then this instance would
 override `Set.fintypeInsert` if not for the fact that its priority has been
-adjusted. See Note [lower instance priority]. -/
+adjusted. See Note \[lower instance priority\].
+-/
 instance (priority := 100) fintypeInsert' (a : α) (s : Set α) [Decidable <| a ∈ s] [Fintype s] :
     Fintype (insert a s : Set α) :=
   if h : a ∈ s then fintypeInsertOfMem s h else fintypeInsertOfNotMem s h
@@ -354,7 +360,7 @@ end FintypeInstances
 
 end Set
 
-/-! ### Finset -/
+/-! # Finset -/
 
 namespace Finset
 
@@ -422,7 +428,8 @@ theorem List.finite_toSet (l : List α) : { x | x ∈ l }.Finite :=
 instance : WellFoundedLT {s : Set α // s.Finite} :=
   OrderIso.finsetSetFinite.symm.toOrderEmbedding.wellFoundedLT
 
-/-! ### Finite instances
+/-!
+# Finite instances
 
 There is seemingly some overlap between the following instances and the `Fintype` instances
 in `Data.Set.Finite`. While every `Fintype` instance gives a `Finite` instance, those
@@ -480,7 +487,8 @@ end Finite.Set
 
 namespace Set
 
-/-! ### Constructors for `Set.Finite`
+/-!
+# Constructors for `Set.Finite`
 
 Every constructor here should have a corresponding `Fintype` instance in the previous section
 (or in the `Fintype` module).
@@ -686,7 +694,7 @@ theorem finite_range_const {c : β} : (range fun _ : α => c).Finite :=
 
 end SetFiniteConstructors
 
-/-! ### Properties -/
+/-! # Properties -/
 
 instance Finite.inhabited : Inhabited { s : Set α // s.Finite } :=
   ⟨⟨∅, finite_empty⟩⟩
@@ -785,7 +793,7 @@ theorem seq_of_forall_finite_exists {γ : Type*} {P : γ → Set γ → Prop}
 
 end
 
-/-! ### Cardinality -/
+/-! # Cardinality -/
 
 theorem card_empty : Fintype.card (∅ : Set α) = 0 :=
   rfl
@@ -843,7 +851,7 @@ theorem card_ne_eq [Fintype α] (a : α) [Fintype { x : α | x ≠ a }] :
   rw [← toFinset_card, toFinset_ofPred, Finset.filter_ne',
     Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ]
 
-/-! ### Infinite sets -/
+/-! # Infinite sets -/
 
 variable {s t : Set α}
 

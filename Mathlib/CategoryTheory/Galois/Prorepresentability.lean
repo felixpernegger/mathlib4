@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.CofilteredSystem
 public import Mathlib.CategoryTheory.Galois.Decomposition
 public import Mathlib.CategoryTheory.Limits.IndYoneda
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pro-Representability of fiber functors
 
@@ -50,7 +53,7 @@ an arbitrary `FintypeCat.{w}`.
 
 ## References
 
-* [lenstraGSchemes]: H. W. Lenstra. Galois theory for schemes.
+* ‍\[lenstraGSchemes\]: H. W. Lenstra. Galois theory for schemes.
 -/
 
 @[expose] public section
@@ -260,7 +263,7 @@ theorem AutGalois.π_surjective (A : PointedGaloisObject F) :
 section EndAutGaloisIsomorphism
 
 /-!
-### Isomorphism between `Aut F` and `AutGalois F`
+# Isomorphism between `Aut F` and `AutGalois F`
 
 In this section we establish the isomorphism between the automorphism group of `F` and
 the limit over the automorphism groups of all Galois objects.
@@ -276,7 +279,6 @@ We first establish the isomorphism between `End F` and `AutGalois F`, from which
 
   Where the first isomorphism is induced from the pro-representability of `F` and the second one
   from the pro-coyoneda lemma.
-
 * `endEquivAutGalois : End F ≅ AutGalois F`: this is the composition of `endEquivSectionsFibers`
   with:
 

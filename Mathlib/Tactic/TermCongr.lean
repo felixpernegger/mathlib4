@@ -7,7 +7,11 @@ module
 
 public import Mathlib.Lean.Meta.CongrTheorems
 
-/-! # `congr(...)` congruence quotations
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
+# `congr(...)` congruence quotations
 
 This module defines a term elaborator for generating congruence lemmas
 from patterns written using quotation syntax.
@@ -77,11 +81,13 @@ Please report anything that goes wrong with `congr(...)` lemmas on Zulip.
 
 For debugging, you can set `set_option trace.Elab.congr true`.
 
-[More documentation on `congr()` and `congrm`.](https://leanprover-community.github.io/extras/congr.html)
+[More documentation on `congr()` and
+`congrm`.](https://leanprover-community.github.io/extras/congr.html)
 -/
 syntax (name := termCongr) "congr(" withoutForbidden(ppDedentIfGrouped(term)) ")" : term
 
-/-! ### Congruence holes
+/-!
+# Congruence holes
 
 This section sets up the way congruence holes are elaborated for `congr(...)` quotations.
 The basic problem is that if we have `$h` with `h : x = y`, we need to elaborate it once
@@ -207,7 +213,7 @@ def elaboratePattern (t : Term) (expectedType? : Option Expr) (forLhs : Bool) :
     let t' ← processAntiquot t (fun h => if forLhs then `(cHole% lhs $h) else `(cHole% rhs $h))
     Term.elabTermEnsuringType t' expectedType?
 
-/-! ### Congruence generation -/
+/-! # Congruence generation -/
 
 /-- Ensures the expected type is an equality. Returns the equality.
 The returned expression satisfies `Lean.Expr.eq?`. -/
@@ -266,18 +272,21 @@ This complexity is to support two features:
    and we're able to transform them into whatever is appropriate for a
    given congruence lemma.
 2. If the congruence hole is a metavariable, then we can specialize that
-   hole to an Iff, Eq, or HEq depending on what's necessary at that site. -/
+   hole to an Iff, Eq, or HEq depending on what's necessary at that site.
+-/
 structure CongrResult where
   /-- The left-hand side of the congruence result. -/
   lhs : Expr
   /-- The right-hand side of the congruence result. -/
   rhs : Expr
-  /-- A generator for an `Eq lhs rhs` or `HEq lhs rhs` proof.
-  If such a proof is impossible, the generator can throw an error.
-  The inferred type of the generated proof needs only be defeq to `Eq lhs rhs` or `HEq lhs rhs`.
-  This function can assign metavariables when constructing the proof.
+  /--
+  A generator for an `Eq lhs rhs` or `HEq lhs rhs` proof.
+If such a proof is impossible, the generator can throw an error.
+The inferred type of the generated proof needs only be defeq to `Eq lhs rhs` or `HEq lhs rhs`.
+This function can assign metavariables when constructing the proof.
 
-  If `pf? = none`, then `lhs` and `rhs` are defeq, and the proof is by reflexivity. -/
+  If `pf? = none`, then `lhs` and `rhs` are defeq, and the proof is by reflexivity.
+  -/
   (pf? : Option (CongrType → MetaM Expr))
 
 /-- Returns whether the proof is by reflexivity.
@@ -402,15 +411,18 @@ def CongrResult.defeq (res : CongrResult) : MetaM CongrResult := do
     discard res.eq
     return {res with pf? := none}
 
-/-- Tries to make a congruence between `lhs` and `rhs` automatically.
+/--
+Tries to make a congruence between `lhs` and `rhs` automatically.
+
 1. If they are defeq, returns a trivial congruence.
 2. Tries using `Subsingleton.elim`.
 3. Tries `proof_irrel_heq` as another effort to avoid doing congruence on proofs.
-3. Otherwise throws an error.
+4. Otherwise throws an error.
 
 Note: `mkAppM` uses `withNewMCtxDepth`, which prevents typeclass inference
 from accidentally specializing `Sort _` to `Prop`, which could otherwise happen
-because there is a `Subsingleton Prop` instance. -/
+because there is a `Subsingleton Prop` instance.
+-/
 def CongrResult.mkDefault (lhs rhs : Expr) : MetaM CongrResult := do
   if ← isDefEq lhs rhs then
     return {lhs, rhs, pf? := none}
@@ -603,9 +615,10 @@ partial def mkCongrOfApp (depth : Nat) (mvarCounterSaved : Nat) (lhs rhs : Expr)
   let rec
     /--
     Argument processing loop
+
     * `i` is index into `lhsArgs`/`rhsArgs`.
-    * `finfo` is the funinfo of `f` applied to the first `finfoIdx` arguments
-    * `f` and `f'` are the current head functions, after the first `i` arguments have been applied.
+* `finfo` is the funinfo of `f` applied to the first `finfoIdx` arguments
+* `f` and `f'` are the current head functions, after the first `i` arguments have been applied.
     -/
     go (i : Nat) (finfo : FunInfo) (finfoIdx : Nat) (f f' : Expr) (pf : Expr) :
         M CongrResult := do
@@ -704,7 +717,7 @@ partial def mkCongrOf (depth : Nat) (mvarCounterSaved : Nat) (lhs rhs : Expr) :
     MetaM CongrResult :=
   mkCongrOfAux depth mvarCounterSaved lhs rhs |>.run
 
-/-! ### Elaborating congruence quotations -/
+/-! # Elaborating congruence quotations -/
 
 @[term_elab termCongr, inherit_doc termCongr]
 def elabTermCongr : Term.TermElab := fun stx expectedType? => do

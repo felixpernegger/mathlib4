@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.Algebra.DirectSum.Internal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Internally-graded rings and algebras
 
@@ -168,11 +171,13 @@ can avoid typeclass search, and because it provides a more concise name. -/
 abbrev GradedAlgebra :=
   GradedRing 𝒜
 
-/-- A helper to construct a `GradedAlgebra` when the `SetLike.GradedMonoid` structure is already
+/--
+A helper to construct a `GradedAlgebra` when the `SetLike.GradedMonoid` structure is already
 available. This makes the `left_inv` condition easier to prove, and phrases the `right_inv`
 condition in a way that allows custom `@[ext]` lemmas to apply.
 
-See note [reducible non-instances]. -/
+See note \[reducible non-instances\].
+-/
 abbrev GradedAlgebra.ofAlgHom [SetLike.GradedMonoid 𝒜] (decompose : A →ₐ[R] ⨁ i, 𝒜 i)
     (right_inv : (DirectSum.coeAlgHom 𝒜).comp decompose = AlgHom.id R A)
     (left_inv : ∀ i (x : 𝒜 i), decompose (x : A) = DirectSum.of (fun i => ↥(𝒜 i)) i x) :

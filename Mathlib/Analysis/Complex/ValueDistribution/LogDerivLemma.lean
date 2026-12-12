@@ -8,13 +8,16 @@ module
 public import Mathlib.Analysis.Convex.Integral
 public import Mathlib.MeasureTheory.Integral.CircleAverage
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Lemma on Logarithmic Derivatives
 
 This file will, in the future, establish Nevanlinna's "Lemma on Logarithmic Derivatives". At
 present, it collects material that will be used in the proof.
 
-See Section VI.4 of [Lang, *Introduction to Complex Hyperbolic Spaces*][MR886677] for a detailed
+See Section VI.4 of \[Lang, _Introduction to Complex Hyperbolic Spaces_\]\[MR886677\] for a detailed
 discussion. A full formalized proof of the lemma on logarithmic derivatives is available at
 https://github.com/kebekus/ProjectVD
 -/
@@ -23,9 +26,7 @@ public section
 
 open Metric Real Set
 
-/-!
-## A Jensen-Type Inequality for Circle Averages
--/
+/-! # A Jensen-Type Inequality for Circle Averages -/
 
 /-- If `u` is circle integrable and nonnegative on the circle, then `log (1 + u)` is circle
 integrable. -/

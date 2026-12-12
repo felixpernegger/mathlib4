@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Star.StarProjection
 
 import Mathlib.Tactic.Abel
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unitization of a non-unital algebra
 
@@ -175,9 +178,11 @@ instance instNontrivialRight {𝕜 A} [Nonempty 𝕜] [Nontrivial A] :
 
 end Basic
 
-/-! ### Structures inherited from `Prod`
+/-!
+# Structures inherited from `Prod`
 
-Additive operators and scalar multiplication operate elementwise. -/
+Additive operators and scalar multiplication operate elementwise.
+-/
 
 section Additive
 
@@ -421,7 +426,7 @@ def sndHom : Unitization R A →ₗ[S] A where
 
 end Additive
 
-/-! ### Multiplicative structure -/
+/-! # Multiplicative structure -/
 
 section Mul
 
@@ -565,7 +570,7 @@ def inlRingHom [Semiring R] [NonUnitalSemiring A] [Module R A] : R →+* Unitiza
 
 end Mul
 
-/-! ### Star structure -/
+/-! # Star structure -/
 
 section Star
 
@@ -619,7 +624,7 @@ instance instIsProperStar [Semiring R] [StarAddMonoid R] [IsProperStar R]
 
 end Star
 
-/-! ### Algebra structure -/
+/-! # Algebra structure -/
 
 section Algebra
 
@@ -731,7 +736,7 @@ lemma algHom_ext'' {F : Type*}
     (h : ∀ a : A, φ a = ψ a) : φ = ψ :=
   algHom_ext h (fun r => by simp only [AlgHomClass.commutes])
 
-/-- See note [partially-applied ext lemmas] -/
+/-- See note \[partially-applied ext lemmas\] -/
 @[ext 1100]
 theorem algHom_ext' {φ ψ : Unitization R A →ₐ[R] C}
     (h :
@@ -798,7 +803,7 @@ variable {R A C : Type*} [CommSemiring R] [StarRing R] [NonUnitalSemiring A] [St
 variable [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
 variable [Semiring C] [Algebra R C] [StarRing C]
 
-/-- See note [partially-applied ext lemmas] -/
+/-- See note \[partially-applied ext lemmas\] -/
 @[ext]
 theorem starAlgHom_ext {φ ψ : Unitization R A →⋆ₐ[R] C}
     (h : φ.toNonUnitalStarAlgHom.comp (Unitization.inrNonUnitalStarAlgHom R A) =

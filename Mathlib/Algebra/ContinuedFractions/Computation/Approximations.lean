@@ -11,6 +11,9 @@ public import Mathlib.Data.Nat.Fib.Basic
 
 import Mathlib.Tactic.Monotonicity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Approximations for Continued Fraction Computations (`GenContFract.of`)
 
@@ -43,7 +46,8 @@ in `Algebra.ContinuedFractions.Computation.ApproximationCorollaries`.
 
 ## References
 
-- [_Hardy, GH and Wright, EM and Heath-Brown, Roger and Silverman, Joseph_][hardy2008introduction]
+* ‍\[_Hardy, GH and Wright, EM and Heath-Brown, Roger and Silverman,
+  Joseph_\]\[hardy2008introduction\]
 -/
 
 @[expose] public section
@@ -310,7 +314,7 @@ theorem of_den_mono : (of v).dens n ≤ (of v).dens (n + 1) := by
 section ErrorTerm
 
 /-!
-### Approximation of Error Term
+# Approximation of Error Term
 
 Next we derive some approximations for the error term when computing a continued fraction up a given
 position, i.e. bounds for the term `|v - (GenContFract.of v).convs n|`.

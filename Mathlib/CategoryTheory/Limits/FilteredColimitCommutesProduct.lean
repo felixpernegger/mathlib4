@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Limits.Types.Filtered
 
 import Mathlib.CategoryTheory.Limits.Types.Products
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The IPC property
 
@@ -42,7 +45,7 @@ does the category of Ind-objects of `C`.
 
 ## References
 
-* [M. Kashiwara, P. Schapira, _Categories and Sheaves_][Kashiwara2006], 3.1.10, 3.1.11, 3.1.12.
+* ‍\[M. Kashiwara, P. Schapira, _Categories and Sheaves_\]\[Kashiwara2006\], 3.1.10, 3.1.11, 3.1.12.
 -/
 
 @[expose] public section

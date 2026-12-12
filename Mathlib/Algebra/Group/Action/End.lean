@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.Action.Basic
 public import Mathlib.Algebra.Group.Action.Hom
 public import Mathlib.Algebra.Group.End
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Interaction between actions and endomorphisms/automorphisms
 
@@ -31,13 +34,14 @@ open Function (Injective Surjective)
 
 variable {G M A α : Type*}
 
-/-! ### Tautological actions -/
+/-! # Tautological actions -/
 
-/-! #### Tautological action by `Function.End` -/
+/-! # Tautological action by `Function.End` -/
 
 namespace Function.End
 
-/-- The tautological action by `Function.End α` on `α`.
+/--
+The tautological action by `Function.End α` on `α`.
 
 This is generalized to bundled endomorphisms by:
 
@@ -76,13 +80,15 @@ instance apply_FaithfulSMul : FaithfulSMul (Function.End α) α where eq_of_smul
 
 end Function.End
 
-/-! #### Tautological action by `Equiv.Perm` -/
+/-! # Tautological action by `Equiv.Perm` -/
 
 namespace Equiv.Perm
 
-/-- The tautological action by `Equiv.Perm α` on `α`.
+/--
+The tautological action by `Equiv.Perm α` on `α`.
 
-This generalizes `Function.End.applyMulAction`. -/
+This generalizes `Function.End.applyMulAction`.
+-/
 instance applyMulAction (α : Type*) : MulAction (Perm α) α where
   smul f a := f a
   one_smul _ := rfl
@@ -104,7 +110,7 @@ instance : MulAction.IsPretransitive (Perm α) α := by
 
 end Equiv.Perm
 
-/-! #### Tautological action by `MulAut` -/
+/-! # Tautological action by `MulAut` -/
 
 namespace MulAut
 variable [Monoid M]
@@ -134,22 +140,26 @@ instance apply_faithfulSMul : FaithfulSMul (MulAut M) M where eq_of_smul_eq_smul
 
 end MulAut
 
-/-! ### Converting actions to and from homs to the monoid/group of endomorphisms/automorphisms -/
+/-! # Converting actions to and from homs to the monoid/group of endomorphisms/automorphisms -/
 
 section Monoid
 variable [Monoid M]
 
-/-- The monoid hom representing a monoid action.
+/--
+The monoid hom representing a monoid action.
 
-When `M` is a group, see `MulAction.toPermHom`. -/
+When `M` is a group, see `MulAction.toPermHom`.
+-/
 def MulAction.toEndHom [MulAction M α] : M →* Function.End α where
   toFun := (· • ·)
   map_one' := funext (one_smul M)
   map_mul' x y := funext (mul_smul x y)
 
-/-- The monoid action induced by a monoid hom to `Function.End α`
+/--
+The monoid action induced by a monoid hom to `Function.End α`
 
-See note [reducible non-instances]. -/
+See note \[reducible non-instances\].
+-/
 abbrev MulAction.ofEndHom (f : M →* Function.End α) : MulAction M α := .compHom α f
 
 end Monoid
@@ -157,15 +167,19 @@ end Monoid
 section AddMonoid
 variable [AddMonoid M]
 
-/-- The additive monoid hom representing an additive monoid action.
+/--
+The additive monoid hom representing an additive monoid action.
 
-When `M` is a group, see `AddAction.toPermHom`. -/
+When `M` is a group, see `AddAction.toPermHom`.
+-/
 def AddAction.toEndHom [AddAction M α] : M →+ Additive (Function.End α) :=
   MulAction.toEndHom.toAdditiveRight
 
-/-- The additive action induced by a hom to `Additive (Function.End α)`
+/--
+The additive action induced by a hom to `Additive (Function.End α)`
 
-See note [reducible non-instances]. -/
+See note \[reducible non-instances\].
+-/
 abbrev AddAction.ofEndHom (f : M →+ Additive (Function.End α)) : AddAction M α := .compHom α f
 
 end AddMonoid

@@ -16,9 +16,10 @@ public import Batteries.Util.ExtendedBinder
 public import Mathlib.Lean.Elab.Term
 public import Mathlib.Tactic.ScopedNS
 
-/-!
-# The notation3 macro, simulating Lean 3's notation.
--/
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-! # The notation3 macro, simulating Lean 3's notation. -/
 
 public meta section
 
@@ -31,7 +32,7 @@ open Batteries.ExtendedBinder
 
 initialize registerTraceClass `notation3
 
-/-! ### Syntaxes supporting `notation3` -/
+/-! # Syntaxes supporting `notation3` -/
 
 /--
 Expands binders into nested combinators.
@@ -94,7 +95,8 @@ syntax identOptScoped :=
 -- so that the space in the literals themselves stands out
 syntax notation3Item := strLit <|> bindersItem <|> identOptScoped <|> foldAction
 
-/-! ### Expression matching
+/-!
+# Expression matching
 
 A more complicated part of `notation3` is the delaborator generator.
 While `notation` relies on generating app unexpanders, we instead generate a
@@ -254,15 +256,18 @@ def DelabKey.key : DelabKey → Name
   | .app (some n) _ => `app ++ n
   | .other key      => key
 
-/-- Given an expression, generate a matcher for it.
+/--
+Given an expression, generate a matcher for it.
 The `boundFVars` hash map records which state variables certain fvars correspond to.
 The `localFVars` hash map records which local variable the matcher should use for an exact
 expression match.
 
 If it succeeds generating a matcher, returns
+
 1. a list of keys that should be used for the `delab` attribute
    when defining the elaborator
-2. a `Term` that represents a `Matcher` for the given expression `e`. -/
+2. a `Term` that represents a `Matcher` for the given expression `e`.
+-/
 partial def exprToMatcher (boundFVars : Std.HashMap FVarId Name)
     (localFVars : Std.HashMap FVarId Term) (e : Expr) :
     OptionT TermElabM (List DelabKey × Term) := do
@@ -468,7 +473,7 @@ partial def mkFoldrMatcher (lit x y : Name) (scopedTerm init : Term) (boundNames
   -- N.B. by swapping `x` and `y` we can just use the foldl matcher
   return (keys ++ keys', ← ``(matchFoldl $(quote lit) $(quote y) $(quote x) $smatcher $sinit))
 
-/-! ### The `notation3` command -/
+/-! # The `notation3` command -/
 
 /-- Used when processing different kinds of variables when building the
 final delaborator. -/

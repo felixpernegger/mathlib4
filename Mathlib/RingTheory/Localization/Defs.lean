@@ -12,12 +12,16 @@ public import Mathlib.GroupTheory.MonoidLocalization.MonoidWithZero
 public import Mathlib.RingTheory.OreLocalization.Ring
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Localizations of commutative rings
 
 We characterize the localization of a commutative ring `R` at a submonoid `M` up to
 isomorphism; that is, a commutative ring `S` is the localization of `R` at `M` iff we can find a
 ring homomorphism `f : R →+* S` satisfying 3 properties:
+
 1. For all `y ∈ M`, `f y` is a unit;
 2. For all `z : S`, there exists `(x, y) : R × M` such that `z * f y = f x`;
 3. For all `x, y : R` such that `f x = f y`, there exists `c ∈ M` such that `x * c = y * c`.
@@ -533,12 +537,12 @@ variable (M)
 section
 include M
 
-/-- See note [partially-applied ext lemmas] -/
+/-- See note \[partially-applied ext lemmas\] -/
 theorem monoidHom_ext {P : Type*} [Monoid P] ⦃j k : S →* P⦄
     (h : j.comp (algebraMap R S : R →* S) = k.comp (algebraMap R S)) : j = k :=
   (toLocalizationMap M S).epic_of_localizationMap h
 
-/-- See note [partially-applied ext lemmas] -/
+/-- See note \[partially-applied ext lemmas\] -/
 theorem ringHom_ext {P : Type*} [Semiring P] ⦃j k : S →+* P⦄
     (h : j.comp (algebraMap R S) = k.comp (algebraMap R S)) :
     j = k :=
@@ -792,7 +796,7 @@ namespace Localization
 
 open IsLocalization
 
-/-! ### Constructing a localization at a given submonoid -/
+/-! # Constructing a localization at a given submonoid -/
 
 section
 

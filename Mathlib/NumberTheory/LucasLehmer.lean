@@ -9,6 +9,9 @@ public import Mathlib.NumberTheory.Fermat
 
 import Mathlib.RingTheory.Fintype
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Lucas-Lehmer test for Mersenne primes
 
@@ -434,7 +437,7 @@ lemma two_mul_ω_pow [Fact q.Prime] (odd : Odd q) (leg3 : legendreSym q 3 = -1) 
     exact Odd.add_one odd
   rw [this, one_add_α_pow_q_succ odd leg3]
 
-/-- If 3 is not a square and 2 is square then $\omega^{(q+1)/2}=-1$. -/
+/-- If 3 is not a square and 2 is square then $`\omega^{(q+1)/2}=-1`. -/
 lemma pow_ω [Fact q.Prime] (odd : Odd q)
     (leg3 : legendreSym q 3 = -1)
     (leg2 : legendreSym q 2 = 1) :
@@ -615,7 +618,7 @@ theorem lucas_lehmer_necessity (p : ℕ) (w : 3 ≤ p) (hp : (mersenne p).Prime)
 namespace LucasLehmer
 
 /-!
-### `norm_num` extension
+# `norm_num` extension
 
 Next we define a `norm_num` extension that calculates `LucasLehmerTest p` for `1 < p`.
 It makes use of a version of `sMod` that is specifically written to be reducible by the

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Relative rank of subfields and intermediate fields
 
@@ -18,7 +21,6 @@ This file contains basics about the relative rank of subfields and intermediate 
   defined to be `[B : A ⊓ B]` as a `Cardinal`.
   In particular, when `A ≤ B` it is `[B : A]`, the degree of the field extension `B / A`.
   This is similar to `Subgroup.relIndex` but it is `Cardinal` valued.
-
 * `Subfield.relfinrank A B`, `IntermediateField.relfinrank A B`:
   the `Nat` version of `Subfield.relrank A B` and `IntermediateField.relrank A B`, respectively.
   If `B / A ⊓ B` is an infinite extension, then it is zero.
@@ -309,10 +311,11 @@ theorem relfinrank_sup_left_le (h : A.relfinrank B ≠ 0) :
   exact Cardinal.toNat_le_toNat (relrank_sup_left_le h) h
 
 variable {A B} in
-/-- If `A.relrank B` is finite, adjoining `C` to both sides does not increase relative rank.
+/--
+If `A.relrank B` is finite, adjoining `C` to both sides does not increase relative rank.
 
-If finiteness doesn't hold, counterexamples can be found: take $A = ℚ$, $B = ℚ(t)$ and $C = ℝ$ as
-subfields of $ℝ(t)$, we have $[B ⊔ C : A ⊔ C] = [ℝ(t) : ℝ] = 𝔠 > ℵ₀ = [B : A]$
+If finiteness doesn't hold, counterexamples can be found: take $`A = ℚ`, $`B = ℚ(t)` and $`C = ℝ` as
+subfields of $`ℝ(t)`, we have $`[B ⊔ C : A ⊔ C] = [ℝ(t) : ℝ] = 𝔠 > ℵ₀ = [B : A]`
 -/
 theorem relrank_sup_sup_le (h : A.relrank B < ℵ₀) : (A ⊔ C).relrank (B ⊔ C) ≤ A.relrank B := by
   have h1 : (A ⊓ B ⊔ C).relrank B ≤ A.relrank B :=

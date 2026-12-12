@@ -7,6 +7,9 @@ module
 
 public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Jacobi Symbol
 
@@ -59,10 +62,10 @@ Jacobi symbol, quadratic reciprocity
 section Jacobi
 
 /-!
-### Definition of the Jacobi symbol
+# Definition of the Jacobi symbol
 
-We define the Jacobi symbol $\Bigl(\frac{a}{b}\Bigr)$ for integers `a` and natural numbers `b`
-as the product of the Legendre symbols $\Bigl(\frac{a}{p}\Bigr)$, where `p` runs through the
+We define the Jacobi symbol $`\Bigl(\frac{a}{b}\Bigr)` for integers `a` and natural numbers `b`
+as the product of the Legendre symbols $`\Bigl(\frac{a}{p}\Bigr)`, where `p` runs through the
 prime divisors (with multiplicity) of `b`, as provided by `b.factors`. This agrees with the
 Jacobi symbol when `b` is odd and gives less meaningful values when it is not (e.g., the symbol
 is `1` when `b = 0`). This is called `jacobiSym a b`.
@@ -85,9 +88,7 @@ scoped[NumberTheorySymbols] notation "J(" a " | " b ")" => jacobiSym a b
 
 open scoped NumberTheorySymbols
 
-/-!
-### Properties of the Jacobi symbol
--/
+/-! # Properties of the Jacobi symbol -/
 
 namespace jacobiSym
 
@@ -280,9 +281,7 @@ theorem isSquare_of_jacobiSym_eq_one {a : ℤ} {p : ℕ} [Fact p.Prime] (h : J(a
 
 end ZMod
 
-/-!
-### Values at `-1`, `2` and `-2`
--/
+/-! # Values at `-1`, `2` and `-2` -/
 
 namespace jacobiSym
 
@@ -340,9 +339,7 @@ theorem even_odd {a : ℤ} {b : ℕ} (ha2 : a % 2 = 0) (hb2 : b % 2 = 1) :
 
 end jacobiSym
 
-/-!
-### Quadratic Reciprocity
--/
+/-! # Quadratic Reciprocity -/
 
 /-- The bi-multiplicative map giving the sign in the Law of Quadratic Reciprocity -/
 def qrSign (m n : ℕ) : ℤ :=
@@ -479,7 +476,8 @@ end Jacobi
 section FastJacobi
 
 /-!
-### Fast computation of the Jacobi symbol
+# Fast computation of the Jacobi symbol
+
 We follow the implementation as in `Mathlib/Tactic/NormNum/LegendreSymbol.lean`.
 -/
 

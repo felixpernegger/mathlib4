@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.LinearAlgebra.TensorProduct.Associator
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `A`-module structure on `M ⊗[R] N`
 
@@ -91,10 +94,12 @@ theorem restrictScalars_curry (f : M ⊗[R] N →ₗ[A] P) :
     restrictScalars R (curry f) = TensorProduct.curry (f.restrictScalars R) :=
   rfl
 
-/-- Just as `TensorProduct.ext` is marked `ext` instead of `TensorProduct.ext'`, this is
+/--
+Just as `TensorProduct.ext` is marked `ext` instead of `TensorProduct.ext'`, this is
 a better `ext` lemma than `TensorProduct.AlgebraTensorModule.ext` below.
 
-See note [partially-applied ext lemmas]. -/
+See note \[partially-applied ext lemmas\].
+-/
 @[ext high]
 nonrec theorem curry_injective : Function.Injective (curry : (M ⊗ N →ₗ[A] P) → M →ₗ[A] N →ₗ[R] P) :=
   fun _ _ h =>
@@ -528,10 +533,12 @@ variable [CommSemiring S] [Module S M] [Module S P] [Algebra S B]
   [IsScalarTower S B M] [SMulCommClass R S M] [SMulCommClass S R M]
 
 variable (S) in
-/-- A tensor product analogue of `mul_right_comm`.
+/--
+A tensor product analogue of `mul_right_comm`.
 
 Suppose we have a diagram of algebras `R → B ← S`,
 and a `B`-module `M`, `S`-module `P`, `R`-module `Q`, then
+
 ```
 (M ⊗ˢ P)      ⎛ M ⎞ ⊗ˢ P
  ⊗ᴿ       ≅ᴮ  ⎜ ⊗ᴿ⎟
@@ -577,10 +584,12 @@ variable [IsScalarTower R S M] [SMulCommClass A S M] [SMulCommClass S A M]
 
 variable (S)
 
-/-- Heterobasic version of `tensorTensorTensorComm`.
+/--
+Heterobasic version of `tensorTensorTensorComm`.
 
 Suppose we have towers of algebras `R → S → B` and `R → A → B`, and
 a `B`-module `M`, `S`-module `N`, `A`-module `P`, `R`-module `Q`, then
+
 ```
 (M ⊗ˢ N)      ⎛ M ⎞ ⊗ˢ ⎛ N ⎞
  ⊗ᴬ       ≅ᴮ  ⎜ ⊗ᴬ⎟    ⎜ ⊗ᴿ⎟
@@ -648,9 +657,7 @@ namespace LinearMap
 
 open TensorProduct
 
-/-!
-### The base-change of a linear map of `R`-modules to a linear map of `A`-modules
--/
+/-! # The base-change of a linear map of `R`-modules to a linear map of `A`-modules -/
 
 section Semiring
 

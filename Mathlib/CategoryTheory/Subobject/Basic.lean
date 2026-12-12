@@ -12,6 +12,9 @@ public import Mathlib.CategoryTheory.Subobject.MonoOver
 import Mathlib.CategoryTheory.Category.GaloisConnection
 import Mathlib.Tactic.ApplyFun
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subobjects
 
@@ -605,20 +608,21 @@ lemma isPullback_aux (f : X ⟶ Y) (y : Subobject Y) :
         (underlyingIso (pullback.snd (mk i).arrow f)).symm (Iso.refl _) (Iso.refl _) (Iso.refl _)
         (by simp) (by simp) (by simp) (by simp)
 
-/-- For any morphism `f : X ⟶ Y` and subobject `y` of `Y`, `Subobject.pullbackπ f y` is the first
-    projection in the following pullback square:
+/--
+For any morphism `f : X ⟶ Y` and subobject `y` of `Y`, `Subobject.pullbackπ f y` is the first
+projection in the following pullback square:
 
-    ```
-    (Subobject.pullback f).obj y ----pullbackπ f y---> (y : C)
-             |                                            |
-    ((Subobject.pullback f).obj y).arrow               y.arrow
-             |                                            |
-             v                                            v
-             X ---------------------f-------------------> Y
-    ```
+```
+(Subobject.pullback f).obj y ----pullbackπ f y---> (y : C)
+         |                                            |
+((Subobject.pullback f).obj y).arrow               y.arrow
+         |                                            |
+         v                                            v
+         X ---------------------f-------------------> Y
+```
 
-    For instance in the category of sets, `Subobject.pullbackπ f y` is the restriction of `f` to
-    elements of `X` that are in the preimage of `y ⊆ Y`.
+For instance in the category of sets, `Subobject.pullbackπ f y` is the restriction of `f` to
+elements of `X` that are in the preimage of `y ⊆ Y`.
 -/
 noncomputable def pullbackπ (f : X ⟶ Y) (y : Subobject Y) :
     ((Subobject.pullback f).obj y : C) ⟶ (y : C) :=
@@ -724,8 +728,9 @@ section Exists
 
 variable [HasImages C]
 
-/-- The functor from subobjects of `X` to subobjects of `Y` given by
-sending the subobject `S` to its "image" under `f`, usually denoted $\exists_f$.
+/--
+The functor from subobjects of `X` to subobjects of `Y` given by
+sending the subobject `S` to its "image" under `f`, usually denoted $`\exists_f`.
 For instance, when `C` is the category of types,
 viewing `Subobject X` as `Set X` this is just `Set.image f`.
 

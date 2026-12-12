@@ -44,6 +44,9 @@ public import Batteries.Tactic.Alias
 -- This import makes the `proof_wanted` command available globally.
 public import Batteries.Util.ProofWanted
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 This is the root file in Mathlib: it is imported by virtually _all_ Mathlib files.
 For this reason, the imports of this file are carefully curated.
@@ -62,14 +65,15 @@ A linter verifies that every file in Mathlib imports `Mathlib.Init`
 If you're adding a new import to ensure that some command is available in all of mathlib,
 add a line to `MathlibTest/BasicFiles/Init.lean` to ensure this stays true.
 
-## Linters
+# Linters
 
 All syntax linters defined in Mathlib which are active by default are imported here.
 Syntax linters need to be imported to take effect, hence we would like them to be imported
 as early as possible.
 
 All linters imported here have no bulk imports;
-**Not** imported in this file are
+*Not* imported in this file are
+
 * the text-based linters in `Mathlib/Tactic/Linter/TextBased.lean`, as they can be imported later
 * the `haveLet` linter, as it is currently disabled by default due to crashes
 * the `ppRoundTrip` linter, which is currently disabled (as this is not mature enough)
@@ -80,7 +84,8 @@ All linters imported here have no bulk imports;
 
 public section
 
-/-- Define a linter set of all mathlib syntax linters which are enabled by default.
+/--
+Define a linter set of all mathlib syntax linters which are enabled by default.
 
 Projects depending on mathlib can use `set_option linter.mathlibStandardSet true` to enable
 all these linters, or add the `weak.linter.mathlibStandardSet` option to their lakefile.

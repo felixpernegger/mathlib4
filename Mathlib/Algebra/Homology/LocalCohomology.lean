@@ -14,6 +14,9 @@ public import Mathlib.RingTheory.Finiteness.Ideal
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.RingTheory.Noetherian.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Local cohomology.
 
@@ -26,13 +29,13 @@ Ext into `M`.  One can, of course, take the collection to simply be the integral
 
 ## References
 
-* [M. Hochster, _Local cohomology_][hochsterunpublished]
-  <https://dept.math.lsa.umich.edu/~hochster/615W22/lcc.pdf>
-* [R. Hartshorne, _Local cohomology: A seminar given by A. Grothendieck_][hartshorne61]
-* [M. Brodmann and R. Sharp, _Local cohomology: An algebraic introduction with geometric
-  applications_][brodmannsharp13]
-* [S. Iyengar, G. Leuschke, A. Leykin, Anton, C. Miller, E. Miller, A. Singh, U. Walther,
-  _Twenty-four hours of local cohomology_][iyengaretal07]
+* ‍\[M. Hochster, _Local cohomology_\]\[hochsterunpublished\] [
+  https://dept.math.lsa.umich.edu/~hochster/615W22/lcc.pdf](https://dept.math.lsa.umich.edu/~hochster/615W22/lcc.pdf)
+* ‍\[R. Hartshorne, _Local cohomology: A seminar given by A. Grothendieck_\]\[hartshorne61\]
+* ‍\[M. Brodmann and R. Sharp, _Local cohomology: An algebraic introduction with geometric
+  applications_\]\[brodmannsharp13\]
+* ‍\[S. Iyengar, G. Leuschke, A. Leykin, Anton, C. Miller, E. Miller, A. Singh, U. Walther,
+  _Twenty-four hours of local cohomology_\]\[iyengaretal07\]
 
 ## Tags
 
@@ -41,9 +44,10 @@ local cohomology, local cohomology modules
 ## TODO
 
 * Prove that this definition is equivalent to:
-    * the right-derived functor definition
-    * the characterization as the limit of Koszul homology
-    * the characterization as the cohomology of a Cech-like complex
+
+  * the right-derived functor definition
+  * the characterization as the limit of Koszul homology
+  * the characterization as the cohomology of a Cech-like complex
 * Establish long exact sequence(s) in local cohomology
 -/
 
@@ -185,10 +189,11 @@ namespace localCohomology
 
 /-!
 Showing equivalence of different definitions of local cohomology.
-  * `localCohomology.isoSelfLERadical` gives the isomorphism
-      `localCohomology J i ≅ localCohomology.ofSelfLERadical J i`
-  * `localCohomology.isoOfSameRadical` gives the isomorphism
-      `localCohomology J i ≅ localCohomology K i` when `J.radical = K.radical`.
+
+* `localCohomology.isoSelfLERadical` gives the isomorphism
+  `localCohomology J i ≅ localCohomology.ofSelfLERadical J i`
+* `localCohomology.isoOfSameRadical` gives the isomorphism
+  `localCohomology J i ≅ localCohomology K i` when `J.radical = K.radical`.
 -/
 
 section LocalCohomologyEquiv

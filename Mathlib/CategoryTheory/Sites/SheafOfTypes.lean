@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Sites.IsSheafFor
 public import Mathlib.CategoryTheory.Sites.Pretopology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sheaves of types on a Grothendieck topology
 
@@ -31,18 +34,18 @@ We also provide equivalent conditions to satisfy alternate definitions given in 
   The condition of https://stacks.math.columbia.edu/tag/00Z8 is virtually identical to the
   statement of `isSheafFor_iff_yonedaSheafCondition` (since the bijection described there carries
   the same information as the unique existence.)
-
-* Maclane-Moerdijk [MM92]: Using `compatible_iff_sieveCompatible`, the definitions of `IsSheaf`
+* Maclane-Moerdijk \[MM92\]: Using `compatible_iff_sieveCompatible`, the definitions of `IsSheaf`
   are equivalent. There are also alternate definitions given:
+
   * Sheaf for a pretopology (Prop 1): `isSheaf_pretopology` combined with `pullbackCompatible_iff`.
   * Sheaf for a pretopology as equalizer (Prop 1, bis): `Equalizer.Presieve.sheaf_condition`
     combined with the previous.
 
 ## References
 
-* [MM92]: _Sheaves in geometry and logic_, Saunders MacLane, and Ieke Moerdijk:
+* ‍\[MM92\]: _Sheaves in geometry and logic_, Saunders MacLane, and Ieke Moerdijk:
   Chapter III, Section 4.
-* [Elephant]: _Sketches of an Elephant_, P. T. Johnstone: C2.1.
+* ‍\[Elephant\]: _Sketches of an Elephant_, P. T. Johnstone: C2.1.
 * https://stacks.math.columbia.edu/tag/00VL (sheaves on a pretopology or site)
 * https://stacks.math.columbia.edu/tag/00ZB (sheaves on a topology)
 -/

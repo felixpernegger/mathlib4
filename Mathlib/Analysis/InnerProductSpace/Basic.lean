@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Properties of inner product spaces
 
@@ -902,10 +905,12 @@ section Induced
 variable {G : Type*} [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E] [AddCommGroup G]
     [Module 𝕜 G]
 
-/-- A linear map from a `Module` to an `InnerProductSpace` induces an `InnerProductSpace`
+/--
+A linear map from a `Module` to an `InnerProductSpace` induces an `InnerProductSpace`
 structure on the domain using the `SeminormedAddCommGroup.induced` norm.
 
-See note [reducible non-instances]. -/
+See note \[reducible non-instances\].
+-/
 abbrev InnerProductSpace.induced {F : Type*} [FunLike F G E] [LinearMapClass F 𝕜 G E] (f : F) :
     letI := SeminormedAddCommGroup.induced G E f
     InnerProductSpace 𝕜 G :=
@@ -959,7 +964,8 @@ since `𝕜` does not appear in the return type `Inner ℝ E`. -/
 @[instance_reducible]
 def Inner.rclikeToReal : Inner ℝ E where inner x y := re ⟪x, y⟫
 
-/-- A general inner product space structure implies a real inner product structure.
+/--
+A general inner product space structure implies a real inner product structure.
 
 This is not registered as an instance since
 
@@ -968,7 +974,8 @@ This is not registered as an instance since
   `NormedSpace.restrictScalars`.
 
 However, it can be used in a proof to obtain a real inner product space structure from a given
-`𝕜`-inner product space structure. -/
+`𝕜`-inner product space structure.
+-/
 -- See note [reducible non-instances]
 abbrev InnerProductSpace.rclikeToReal : InnerProductSpace ℝ E :=
   { Inner.rclikeToReal 𝕜 E,
