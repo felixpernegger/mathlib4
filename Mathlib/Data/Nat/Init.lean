@@ -11,6 +11,9 @@ public import Mathlib.Data.Int.Notation
 public import Mathlib.Data.Nat.FoundationalLibraryNote
 public import Mathlib.Data.Nat.Notation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic operations on the natural numbers
 
@@ -27,7 +30,7 @@ This file contains:
 This file should not depend on anything defined in Mathlib (except for notation), so that it can be
 upstreamed to Batteries or the Lean standard library easily.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 -/
 
 @[expose] public section

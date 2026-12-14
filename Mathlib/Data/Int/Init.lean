@@ -12,12 +12,15 @@ public import Mathlib.Tactic.DepRewrite
 
 import Batteries.Logic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic operations on the integers
 
 This file contains some basic lemmas about integers.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 
 This file should not depend on anything defined in Mathlib (except for notation), so that it can be
 upstreamed to Batteries easily.
