@@ -6,6 +6,7 @@ Authors: Floris van Doorn, Leonardo de Moura, Jeremy Avigad, Mario Carneiro
 module
 
 public import Mathlib.Algebra.Group.Monoid
+public import Mathlib.Data.Nat.FoundationalLibraryNote
 
 /-!
 # The natural numbers form a monoid

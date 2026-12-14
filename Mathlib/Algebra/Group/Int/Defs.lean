@@ -6,6 +6,7 @@ Authors: Jeremy Avigad
 module
 
 public import Mathlib.Algebra.Group.Defs
+public import Mathlib.Data.Nat.FoundationalLibraryNote
 
 /-!
 # The integers form a group
