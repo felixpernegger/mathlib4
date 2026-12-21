@@ -220,7 +220,7 @@ instance subsingleton_of_wellFoundedLT' [LinearOrder β] [WellFoundedLT β] [Pre
   change f.symm.symm = g.symm.symm
   rw [Subsingleton.elim f.symm]
 
-instance unique_of_wellFoundedLT [LinearOrder α] [WellFoundedLT α] : Unique (α ≃o α) := Unique.mk' _
+instance [LinearOrder α] [WellFoundedLT α] : Unique (α ≃o α) := Unique.mk' _
 
 instance subsingleton_of_wellFoundedGT [LinearOrder α] [WellFoundedGT α] [Preorder β] :
     Subsingleton (α ≃o β) := by
@@ -234,7 +234,7 @@ instance subsingleton_of_wellFoundedGT' [LinearOrder β] [WellFoundedGT β] [Pre
   change f.dual.dual = g.dual.dual
   rw [Subsingleton.elim f.dual]
 
-instance unique_of_wellFoundedGT [LinearOrder α] [WellFoundedGT α] : Unique (α ≃o α) := Unique.mk' _
+instance [LinearOrder α] [WellFoundedGT α] : Unique (α ≃o α) := Unique.mk' _
 
 /-- An order isomorphism between lattices induces an order isomorphism between corresponding
 interval sublattices. -/

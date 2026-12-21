@@ -144,7 +144,7 @@ noncomputable instance forget_preservesLimits : PreservesLimits (forget MonCat.{
   MonCat.forget_preservesLimitsOfSize.{u, u}
 
 @[to_additive]
-noncomputable instance forget_createsLimit :
+noncomputable instance :
     CreatesLimit F (forget MonCat.{u}) := by
   apply createsLimitOfReflectsIso
   intro c t
@@ -175,7 +175,7 @@ noncomputable instance forget_createsLimit :
   · exact fun _ ↦ rfl
 
 @[to_additive]
-noncomputable instance forget_createsLimitsOfShape :
+noncomputable instance :
     CreatesLimitsOfShape J (forget MonCat.{u}) where
   CreatesLimit := inferInstance
 
@@ -186,7 +186,7 @@ noncomputable instance forget_createsLimitsOfSize :
   CreatesLimitsOfShape := inferInstance
 
 @[to_additive]
-noncomputable instance forget_createsLimits : CreatesLimits (forget MonCat.{u}) :=
+noncomputable instance : CreatesLimits (forget MonCat.{u}) :=
   MonCat.forget_createsLimitsOfSize.{u, u}
 
 end MonCat
@@ -318,14 +318,14 @@ instance forget_preservesLimits : PreservesLimits (forget CommMonCat.{u}) :=
   CommMonCat.forget_preservesLimitsOfSize.{u, u}
 
 @[to_additive]
-noncomputable instance forget_createsLimit :
+noncomputable instance :
     CreatesLimit F (forget CommMonCat.{u}) := by
   set e : forget CommMonCat.{u} ≅ forget₂ CommMonCat.{u} MonCat.{u} ⋙ forget MonCat.{u} :=
     NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ rfl)
   exact createsLimitOfNatIso e.symm
 
 @[to_additive]
-noncomputable instance forget_createsLimitsOfShape [UnivLE.{v, u}] :
+noncomputable instance [UnivLE.{v, u}] :
     CreatesLimitsOfShape J (forget CommMonCat.{u}) where
   CreatesLimit := inferInstance
 
@@ -337,7 +337,7 @@ noncomputable instance forget_createsLimitsOfSize [UnivLE.{v, u}] :
   CreatesLimitsOfShape := inferInstance
 
 @[to_additive]
-noncomputable instance forget_createsLimits : CreatesLimits (forget CommMonCat.{u}) :=
+noncomputable instance : CreatesLimits (forget CommMonCat.{u}) :=
   CommMonCat.forget_createsLimitsOfSize.{u, u}
 
 end CommMonCat

@@ -399,7 +399,7 @@ that have edge density at least `δ`. -/
     refine ⟨ab.symm, V, VP, U, UP, yV, xU, UV.symm, GUV.symm, ?_⟩
     rwa [edgeDensity_comm]
 
-instance regularityReduced.instDecidableRel_adj : DecidableRel (G.regularityReduced P ε δ).Adj :=
+instance : DecidableRel (G.regularityReduced P ε δ).Adj :=
   inferInstanceAs <| DecidableRel (mk _ _).Adj
 
 variable {G P}

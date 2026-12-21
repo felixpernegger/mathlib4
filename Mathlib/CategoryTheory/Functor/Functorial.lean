@@ -53,7 +53,7 @@ instance (F : C ⥤ D) : Functorial.{v₁, v₂} F.obj :=
 theorem map_functorial_obj (F : C ⥤ D) {X Y : C} (f : X ⟶ Y) : map F.obj f = F.map f :=
   rfl
 
-instance functorial_id : Functorial.{v₁, v₁} (id : C → C) where map f := f
+instance : Functorial.{v₁, v₁} (id : C → C) where map f := f
 
 section
 

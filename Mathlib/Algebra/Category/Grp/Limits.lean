@@ -192,13 +192,13 @@ instance forget_preservesLimits : PreservesLimits (forget GrpCat.{u}) :=
   GrpCat.forget_preservesLimitsOfSize.{u, u}
 
 @[to_additive]
-noncomputable instance forget_createsLimit :
+noncomputable instance :
     CreatesLimit F (forget GrpCat.{u}) := by
   set e : forget₂ GrpCat.{u} MonCat.{u} ⋙ forget MonCat.{u} ≅ forget GrpCat.{u} := Iso.refl _
   exact createsLimitOfNatIso e
 
 @[to_additive]
-noncomputable instance forget_createsLimitsOfShape :
+noncomputable instance :
     CreatesLimitsOfShape J (forget GrpCat.{u}) where
   CreatesLimit := inferInstance
 
@@ -206,7 +206,7 @@ noncomputable instance forget_createsLimitsOfShape :
 -/
 @[to_additive
 /-- The forgetful functor from additive groups to types creates all limits. -/]
-noncomputable instance forget_createsLimitsOfSize :
+noncomputable instance :
     CreatesLimitsOfSize.{w, v} (forget GrpCat.{u}) where
   CreatesLimitsOfShape := inferInstance
 end GrpCat
@@ -408,13 +408,13 @@ noncomputable instance forget_preservesLimits : PreservesLimits (forget CommGrpC
   CommGrpCat.forget_preservesLimitsOfSize.{u, u}
 
 @[to_additive]
-noncomputable instance forget_createsLimit :
+noncomputable instance :
     CreatesLimit F (forget CommGrpCat.{u}) := by
   set e : forget₂ CommGrpCat.{u} GrpCat.{u} ⋙ forget GrpCat.{u} ≅ forget CommGrpCat.{u} := .refl _
   exact createsLimitOfNatIso e
 
 @[to_additive]
-noncomputable instance forget_createsLimitsOfShape (J : Type v) [Category.{w} J] :
+noncomputable instance (J : Type v) [Category.{w} J] :
     CreatesLimitsOfShape J (forget CommGrpCat.{u}) where
   CreatesLimit := inferInstance
 
@@ -422,7 +422,7 @@ noncomputable instance forget_createsLimitsOfShape (J : Type v) [Category.{w} J]
 -/
 @[to_additive
 /-- The forgetful functor from additive commutative groups to types creates all limits. -/]
-noncomputable instance forget_createsLimitsOfSize :
+noncomputable instance :
     CreatesLimitsOfSize.{w, v} (forget CommGrpCat.{u}) where
   CreatesLimitsOfShape := inferInstance
 

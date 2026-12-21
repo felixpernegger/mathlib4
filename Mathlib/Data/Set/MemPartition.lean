@@ -104,7 +104,7 @@ instance instFinite_memPartition (f : ℕ → Set α) (n : ℕ) : Finite (memPar
   Set.finite_coe_iff.mp (finite_memPartition _ _)
 
 noncomputable
-instance instFintype_memPartition (f : ℕ → Set α) (n : ℕ) : Fintype (memPartition f n) :=
+instance (f : ℕ → Set α) (n : ℕ) : Fintype (memPartition f n) :=
   (finite_memPartition f n).fintype
 
 open scoped Classical in

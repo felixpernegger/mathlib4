@@ -26,11 +26,11 @@ lemma units_eq_one (u : ℕˣ) : u = 1 := Units.ext <| Nat.eq_one_of_dvd_one ⟨
 lemma addUnits_eq_zero (u : AddUnits ℕ) : u = 0 :=
   AddUnits.ext (Nat.eq_zero_of_add_eq_zero u.val_neg).1
 
-instance unique_units : Unique ℕˣ where
+instance : Unique ℕˣ where
   default := 1
   uniq := Nat.units_eq_one
 
-instance unique_addUnits : Unique (AddUnits ℕ) where
+instance : Unique (AddUnits ℕ) where
   default := 0
   uniq := Nat.addUnits_eq_zero
 

@@ -338,7 +338,7 @@ If `Ω` is a Borel space, then the Lévy-Prokhorov distance `levyProkhorovDist` 
 Note: For this metric to give the topology of convergence in distribution, one must
 furthermore assume that `Ω` is separable.
 -/
-noncomputable instance levyProkhorovDist_metricSpace_probabilityMeasure [BorelSpace Ω] :
+noncomputable instance [BorelSpace Ω] :
     MetricSpace (LevyProkhorov (ProbabilityMeasure Ω)) where
   eq_of_dist_eq_zero {μ ν} h := by
     apply toMeasure_injective

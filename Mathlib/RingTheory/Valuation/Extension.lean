@@ -192,7 +192,7 @@ lemma algebraMap_mem_valuationSubring (x : K₀) : algebraMap K L x ∈ L₀ := 
     val_map_le_iff (vR := vK), _root_.map_one]
   exact x.property
 
-instance instAlgebra_valuationSubring : Algebra K₀ L₀ :=
+instance : Algebra K₀ L₀ :=
   inferInstanceAs (Algebra vK.integer vL.integer)
 
 @[simp]

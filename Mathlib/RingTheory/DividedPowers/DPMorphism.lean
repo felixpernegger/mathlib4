@@ -113,7 +113,7 @@ instance instFunLike : FunLike (DPMorphism hI hJ) A B where
     cases h; cases h'; congr
     dsimp at hh'; ext; rw [hh']
 
-instance coe_ringHom : CoeOut (DPMorphism hI hJ) (A →+* B) := ⟨DPMorphism.toRingHom⟩
+instance : CoeOut (DPMorphism hI hJ) (A →+* B) := ⟨DPMorphism.toRingHom⟩
 
 @[simp] theorem coe_toRingHom {f : DPMorphism hI hJ} : ⇑(f : A →+* B) = f := rfl
 

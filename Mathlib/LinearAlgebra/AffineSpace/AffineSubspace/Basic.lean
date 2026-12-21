@@ -156,7 +156,7 @@ theorem singleton_ne_bot (x : P) : ({x} : AffineSubspace k P) ≠ ⊥ := by
 theorem singleton_ne_top [Nontrivial P] (x : P) : ({x} : AffineSubspace k P) ≠ ⊤ := by
   simp [← SetLike.coe_ne_coe]
 
-instance unique_affineSpan_singleton (p : P) : Unique (affineSpan k {p}) where
+instance (p : P) : Unique (affineSpan k {p}) where
   default := ⟨p, mem_affineSpan _ (Set.mem_singleton _)⟩
   uniq := fun x ↦ Subtype.ext ((mem_affineSpan_singleton _ _).1 x.property)
 
