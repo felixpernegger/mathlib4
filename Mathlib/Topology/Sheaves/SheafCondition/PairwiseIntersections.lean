@@ -351,7 +351,7 @@ noncomputable def interUnionPullbackConeLift : s.pt ⟶ F.obj.obj (op (U ⊔ V))
           { app := ?_
             naturality := ?_ }⟩ ≫
       F.obj.map (eqToHom hι).op
-  · rintro ((_ | _) | (_ | _))
+  · rintro ((- | -) | (- | -))
     exacts [s.fst, s.snd, s.fst ≫ F.obj.map (homOfLE inf_le_left).op,
       s.snd ≫ F.obj.map (homOfLE inf_le_left).op]
   rintro ⟨i⟩ ⟨j⟩ f
@@ -406,7 +406,7 @@ noncomputable def isLimitPullbackCone : IsLimit (interUnionPullbackCone F U V) :
   · intro m h₁ h₂
     rw [← cancel_mono (F.obj.map (eqToHom hι.symm).op)]
     apply (F.presheaf.isSheaf_iff_isSheafPairwiseIntersections.mp F.property ι).some.hom_ext
-    rintro ((_ | _) | (_ | _)) <;>
+    rintro ((- | -) | (- | -)) <;>
     rw [Category.assoc, Category.assoc, Functor.mapCone_π_app, ← F.obj.map_comp]
     · convert! h₁
       apply interUnionPullbackConeLift_left

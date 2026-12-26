@@ -190,7 +190,7 @@ theorem range_pullback_map {W X Y Z S T : TopCat.{u}} (f₁ : W ⟶ S) (f₂ : X
       ← ConcreteCategory.comp_apply, pullback.condition, ConcreteCategory.comp_apply]
   use (pullbackIsoProdSubtype f₁ f₂).inv ⟨⟨x₁, x₂⟩, this⟩
   apply Concrete.limit_ext
-  rintro (_ | _ | _) <;>
+  rintro (- | - | -) <;>
   rw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply]
   · simp [hx₁, ← limit.w _ WalkingCospan.Hom.inl]
   · simp [hx₁]
@@ -324,7 +324,7 @@ theorem fst_iso_of_right_embedding_range_subset {X Y S : TopCat.{u}} (f : X ⟶ 
           ⟨x, by
             rw [pullback_fst_range]
             exact ⟨_, (H (Set.mem_range_self x)).choose_spec.symm⟩⟩ }
-  convert! (isoOfHomeo esto).isIso_hom
+  exact (isoOfHomeo esto).isIso_hom
 
 theorem snd_iso_of_left_embedding_range_subset {X Y S : TopCat.{u}} {f : X ⟶ S} (hf : IsEmbedding f)
     (g : Y ⟶ S) (H : Set.range g ⊆ Set.range f) : IsIso (pullback.snd f g) := by
@@ -335,7 +335,7 @@ theorem snd_iso_of_left_embedding_range_subset {X Y S : TopCat.{u}} {f : X ⟶ S
           ⟨x, by
             rw [pullback_snd_range]
             exact ⟨_, (H (Set.mem_range_self x)).choose_spec⟩⟩ }
-  convert! (isoOfHomeo esto).isIso_hom
+  exact (isoOfHomeo esto).isIso_hom
 
 theorem pullback_snd_image_fst_preimage (f : X ⟶ Z) (g : Y ⟶ Z) (U : Set X) :
     (pullback.snd f g) '' (pullback.fst f g) ⁻¹' U =
@@ -385,7 +385,7 @@ lemma isOpen_iff_of_isColimit_cofork (c : Cofork f g) (hc : IsColimit c) (U : Se
   constructor
   · intro h
     exact h .one
-  · rintro h (_ | _)
+  · rintro h (- | -)
     · rw [← c.w .left]
       exact Continuous.isOpen_preimage f.hom.continuous (c.π ⁻¹' U) h
     · exact h
