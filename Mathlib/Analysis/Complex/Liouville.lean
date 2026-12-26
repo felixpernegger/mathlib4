@@ -14,10 +14,8 @@ import Mathlib.Analysis.Polynomial.Basic
 # Liouville's theorem
 
 In this file we prove Liouville's theorem: if `f : E → F` is complex differentiable on the whole
-space and its range is bounded, then the function is a constant. Various versions of this theorem
-are formalized in `Differentiable.isConst_of_bounded`,
-`Differentiable.exists_const_forall_eq_of_bounded`, and
-`Differentiable.exists_eq_const_of_bounded`.
+space and its range is bounded, then the function is a constant. This theorem is formalized in
+`Differentiable.isConst_of_bounded`.
 
 The proof is based on the Cauchy integral formula for the derivative of an analytic function, see
 `Complex.deriv_eq_smul_circleIntegral`.
@@ -38,7 +36,7 @@ local postfix:100 "̂" => UniformSpace.Completion
 
 namespace Complex
 
-/-- **Cauchy's estimate for derivatives**:  If `f` is complex differentiable on an open disc of
+/-- *Cauchy's estimate for derivatives*:  If `f` is complex differentiable on an open disc of
 radius `R > 0`, is continuous on its closure, and its values on the boundary circle of this disc
 are bounded from above by `C`, then the norm of its `n`-th derivative at the center is at most
 `n.factorial * C / R ^ n`. -/
@@ -69,7 +67,7 @@ private theorem norm_deriv_le_aux [CompleteSpace F] {c : ℂ} {R C : ℝ} {f : �
     ‖deriv f c‖ ≤ C / R := by
   simpa using norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le 1 hR hf hC
 
-/-- **Cauchy's estimate for the first order derivative**: If `f` is complex differentiable on an
+/-- *Cauchy's estimate for the first order derivative*: If `f` is complex differentiable on an
 open disc of radius `R > 0`, is continuous on its closure, and its values on the boundary circle
 of this disc are bounded from above by `C`, then the norm of its derivative at the center is at
 most `C / R`. Note that this theorem does not require the completeness of the codomain of `f`. In
@@ -111,7 +109,7 @@ namespace Differentiable
 
 open Complex
 
-/-- **Liouville's theorem**: a complex differentiable bounded function `f : E → F` is a constant. -/
+/-- *Liouville's theorem*: a complex differentiable bounded function `f : E → F` is a constant. -/
 theorem isConst_of_bounded {f : E → F} (hf : Differentiable ℂ f) (hb : IsBounded (range f)) :
     IsConst f := by
   intro z w
@@ -126,15 +124,15 @@ theorem apply_eq_apply_of_bounded {f : E → F} (hf : Differentiable ℂ f)
     (hb : IsBounded (range f)) (z w : E) : f z = f w :=
   hf.isConst_of_bounded hb z w
 
-/-- **Liouville's theorem**: a complex differentiable bounded function is a constant. -/
+@[deprecated isConst_of_bounded +typeChanged (since := "2026-12-26")]
 theorem exists_const_forall_eq_of_bounded {f : E → F} (hf : Differentiable ℂ f)
     (hb : IsBounded (range f)) : ∃ c, ∀ z, f z = c :=
   ⟨f 0, fun _ => hf.isConst_of_bounded hb _ _⟩
 
-/-- **Liouville's theorem**: a complex differentiable bounded function is a constant. -/
+@[deprecated isConst_of_bounded +typeChanged (since := "2026-12-26")]
 theorem exists_eq_const_of_bounded {f : E → F} (hf : Differentiable ℂ f)
     (hb : IsBounded (range f)) : ∃ c, f = const E c :=
-  (hf.exists_const_forall_eq_of_bounded hb).imp fun _ => funext
+  (hf.isConst_of_bounded hb).exists_eq_const
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- A corollary of Liouville's theorem where the function tends to a finite value at infinity
@@ -148,18 +146,17 @@ theorem eq_const_of_tendsto_cocompact [Nontrivial E] {f : E → F} (hf : Differe
     simpa [Set.image_union, Set.image_univ] using! Set.image_mono <| calc
       Set.univ = t ∪ tᶜ := t.union_compl_self.symm
       _        ⊆ t ∪ s  := by gcongr
-  obtain ⟨c', hc'⟩ := hf.exists_eq_const_of_bounded h_bdd
+  obtain ⟨c', hc'⟩ := (hf.isConst_of_bounded h_bdd).exists_eq_const
   convert hc'
   exact tendsto_nhds_unique_of_forall hb tendsto_const_nhds (by simp [hc'])
 
 /--
-**Liouville's theorem**, asymptotic version: a complex differentiable function that is `O(1)` along
+*Liouville's theorem*, asymptotic version: a complex differentiable function that is `O(1)` along
 the cocompact filter is constant.
 -/
 theorem isConst_of_isBigO_one {f : E → F} (hf : Differentiable ℂ f)
-    (hb : f =O[cocompact E] (1 : E → ℝ)) : f.IsConst := by
-  rw [Function.isConst_iff_exists_eq_const]
-  exact hf.exists_eq_const_of_bounded <| hf.continuous.isBounded_range_iff_isBigO.2 hb
+    (hb : f =O[cocompact E] (1 : E → ℝ)) : f.IsConst :=
+  hf.isConst_of_bounded <| hf.continuous.isBounded_range_iff_isBigO.2 hb
 
 /--
 A corollary of Liouville's theorem where the function tends to a finite value at infinity (i.e.,
@@ -170,7 +167,7 @@ theorem apply_eq_of_tendsto_cocompact [Nontrivial E] {f : E → F} (hf : Differe
   congr($(hf.eq_const_of_tendsto_cocompact hb) x)
 
 /--
-**Corollary of Liouville's theorem for functions with polynomial growth**: an entire function
+*Corollary of Liouville's theorem for functions with polynomial growth*: an entire function
 `f : ℂ → ℂ` that is `O(z ^ n)` along `cobounded` is a polynomial of degree at most `n`.
 -/
 theorem exists_eq_polynomial_eval_of_isBigO_pow {n : ℕ} {f : ℂ → ℂ}
@@ -199,7 +196,7 @@ theorem exists_eq_polynomial_eval_of_isBigO_pow {n : ℕ} {f : ℂ → ℂ}
       grind [sub_smul_dslope f 0 z, smul_eq_mul, eval_add, eval_mul, eval_X, eval_C]
 
 /--
-**Liouville's theorem for functions with polynomial growth**: an entire function `f : ℂ → ℂ` is
+*Liouville's theorem for functions with polynomial growth*: an entire function `f : ℂ → ℂ` is
 `O(z ^ n)` along `cobounded` if and only if it is a polynomial of degree at most `n`.
 -/
 theorem isBigO_pow_iff_exists_eq_polynomial_eval {n : ℕ} {f : ℂ → ℂ} (hf : Differentiable ℂ f) :
