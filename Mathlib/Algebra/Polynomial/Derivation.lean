@@ -138,7 +138,7 @@ theorem compAEval_eq (d : Derivation R A M) (f : R[X]) :
     d.compAEval a f = derivative f • (AEval.of R M a (d a)) := by
   simpa using AEval.of_aeval_smul _ _ _
 
-@[deprecated Derivation.map_aeval (since := "2026-11-04")]
-alias comp_aeval_eq := map_aeval
+@[deprecated (since := "2026-11-04")]
+alias comp_aeval_eq := Derivation.map_aeval
 
 end Derivation
