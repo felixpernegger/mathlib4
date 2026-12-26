@@ -481,9 +481,8 @@ open NumberField Height
 
 section tuples
 
-variable {ι : Type*} [Fintype ι] [Nonempty ι] {x : ι → ℤ}
+variable {ι : Type*} [Fintype ι] {x : ι → ℤ}
 
-omit [Nonempty ι] in
 /-- The term corresponding to a finite place in the definition of the multiplicative height
 of a tuple of rational numbers equals `1` if the tuple consists of coprime integers. -/
 lemma iSup_finitePlace_apply_eq_one_of_gcd_eq_one (v : FinitePlace ℚ) (hx : Finset.univ.gcd x = 1) :
@@ -502,7 +501,6 @@ lemma iSup_finitePlace_apply_eq_one_of_gcd_eq_one (v : FinitePlace ℚ) (hx : Fi
   replace hf : 1 ≤ v (x i) := hf.trans <| mul_le_of_le_one_right (apply_nonneg v _) (H _)
   exact le_antisymm (ciSup_le (H <| x ·)) <| Finite.le_ciSup_of_le i hf
 
-omit [Nonempty ι] in
 open AdmissibleAbsValues in
 /-- The multiplicative height of a tuple of rational numbers that consists of coprime integers
 is the maximum of the absolute values of the entries. -/
@@ -519,7 +517,6 @@ lemma mulHeight_eq_max_abs_of_gcd_eq_one (hx : Finset.univ.gcd x = 1) :
     infinitePlace_apply]
   simp [finprod_eq_one_of_forall_eq_one (iSup_finitePlace_apply_eq_one_of_gcd_eq_one · hx)]
 
-omit [Nonempty ι] in
 open Real in
 /-- The logarithmic height of a tuple of rational numbers that consists of coprime integers
 is the logarithm of the maximum of the absolute values of the entries. -/
