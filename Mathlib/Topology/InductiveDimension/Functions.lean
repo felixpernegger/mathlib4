@@ -133,6 +133,7 @@ protected theorem Homeomorph.smallInductiveDimension_congr (f : X ≃ₜ Y) :
 /--
 The small inductive dimension of the separation quotient is equal to that of the ambient space.
 -/
+@[simp]
 theorem smallInductiveDimension_separationQuotient :
     smallInductiveDimension (SeparationQuotient X) = smallInductiveDimension X := by
   apply le_antisymm
