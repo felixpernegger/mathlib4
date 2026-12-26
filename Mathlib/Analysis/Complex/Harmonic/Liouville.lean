@@ -43,7 +43,7 @@ private theorem InnerProductSpace.HarmonicOnNhd.isConst_of_isBounded_aux (f : �
   grind
 
 /--
-**Liouville's theorem for harmonic functions on the complex plane** A bounded harmonic function on
+*Liouville's theorem for harmonic functions on the complex plane* A bounded harmonic function on
 the complex plane is constant.
 -/
 theorem InnerProductSpace.HarmonicOnNhd.isConst_of_isBounded {f : ℂ → E}
