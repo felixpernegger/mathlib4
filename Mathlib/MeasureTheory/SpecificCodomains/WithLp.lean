@@ -57,8 +57,8 @@ end Pi
 
 section Prod
 
-variable [Fact (1 ≤ q)]
-variable {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F] {f : X → WithLp q (E × F)}
+variable [Fact (1 ≤ q)] {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F]
+  {f : X → WithLp q (E × F)}
 
 lemma memLp_prodLp_iff :
     MemLp f p μ ↔ MemLp (fun x ↦ (f x).fst) p μ ∧ MemLp (fun x ↦ (f x).snd) p μ := by
