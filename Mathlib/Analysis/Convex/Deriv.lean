@@ -6,8 +6,8 @@ Authors: Sébastien Gouëzel, Yury Kudryashov, David Loeffler
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
-public import Mathlib.Analysis.Calculus.Deriv.Shift
 
+import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Convex.Slope
 
 /-!
