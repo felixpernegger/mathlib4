@@ -84,8 +84,8 @@ variable {G k V W : Type*} [Group G] [AddCommGroup V] [AddCommGroup W]
 
 section CommRing
 
-variable [CommRing k] [Module k V] [Module k W]
-  (ρ : Representation k G V) (σ : Representation k G W)
+variable [CommRing k] [Module k V] [Module k W] (ρ : Representation k G V)
+  (σ : Representation k G W)
 
 /-- The character of a representation is constant on conjugacy classes. -/
 @[simp]
