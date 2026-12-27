@@ -5151,6 +5151,7 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 public import Mathlib.GroupTheory.SpecificGroups.Dihedral
 public import Mathlib.GroupTheory.SpecificGroups.KleinFour
+public import Mathlib.GroupTheory.SpecificGroups.LocallyCyclic
 public import Mathlib.GroupTheory.SpecificGroups.Quaternion
 public import Mathlib.GroupTheory.SpecificGroups.VirtuallyCyclic
 public import Mathlib.GroupTheory.SpecificGroups.ZGroup
@@ -6382,6 +6383,7 @@ public import Mathlib.Order.DirectedInverseSystem
 public import Mathlib.Order.DiscreteOrder
 public import Mathlib.Order.Disjoint
 public import Mathlib.Order.Disjointed
+public import Mathlib.Order.DistribLattice
 public import Mathlib.Order.Extension.Linear
 public import Mathlib.Order.Extension.Well
 public import Mathlib.Order.Filter.AtTopBot.Archimedean
