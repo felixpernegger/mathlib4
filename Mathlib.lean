@@ -5152,6 +5152,7 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 public import Mathlib.GroupTheory.SpecificGroups.Dihedral
 public import Mathlib.GroupTheory.SpecificGroups.KleinFour
+public import Mathlib.GroupTheory.SpecificGroups.LocallyCyclic
 public import Mathlib.GroupTheory.SpecificGroups.Quaternion
 public import Mathlib.GroupTheory.SpecificGroups.VirtuallyCyclic
 public import Mathlib.GroupTheory.SpecificGroups.ZGroup
@@ -6517,6 +6518,7 @@ public import Mathlib.Order.Interval.Set.Union
 public import Mathlib.Order.Interval.Set.UnorderedInterval
 public import Mathlib.Order.Interval.Set.WithBotTop
 public import Mathlib.Order.Irreducible
+public import Mathlib.Order.IsDistribLattice
 public import Mathlib.Order.IsNormal
 public import Mathlib.Order.Iterate
 public import Mathlib.Order.JordanHolder
